@@ -1,0 +1,21 @@
+/*
+Theme Name: Kannada Planet
+Theme URI: https://kannadaplanet.com/
+Author: Kannada Planet
+Author URI: https://kannadaplanet.com/
+Description: A fast, fully customizable Kannada news & media magazine theme. Change the logo, brand colours and Kannada fonts right from Appearance → Customize — no code. Light & dark mode, breaking-news ticker, magazine homepage, widget-ready sidebar and footer. Navy + orange brand, Noto Serif/Sans Kannada typography.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: kannada-planet
+Tags: news, magazine, blog, two-columns, right-sidebar, custom-logo, custom-colors, custom-menu, featured-images, editor-style, translation-ready, threaded-comments, full-width-template, rtl-language-support, sticky-post
+*/
+
+/*
+  The visual styles live in assets/css/main.css (enqueued in functions.php)
+  so the stylesheet can be cached independently. This file only carries the
+  required WordPress theme header above.
+*/

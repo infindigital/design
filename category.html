@@ -1,189 +1,285 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="kn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Investigations — The Clarion</title>
-  <meta name="description" content="Long-form, document-driven investigations from The Clarion newsroom. Funded by readers, accountable to no advertiser." />
+  <title>ಕರ್ನಾಟಕ ಸುದ್ದಿ — ಕನ್ನಡ ಪ್ಲಾನೆಟ್ | KannadaPlanet.com</title>
+  <meta name="description" content="ಕರ್ನಾಟಕ ರಾಜ್ಯದ ತಾಜಾ ಸುದ್ದಿ, ರಾಜಕೀಯ, ನಗರ ಸುದ್ದಿ ಮತ್ತು ಪ್ರಾದೇಶಿಕ ವರದಿಗಳು — ಕನ್ನಡ ಪ್ಲಾನೆಟ್." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+
   <!-- ============ HEADER ============ -->
   <header class="site-header">
-    <div class="utility-bar">
-      <div class="wrap utility-inner">
-        <div class="utility-left">
-          <span class="util-date" id="todayDate">Loading…</span>
-          <span class="divider" aria-hidden="true"></span>
-          <div class="trending">
-            <span class="trending-label">Trending</span>
-            <a href="#">#FightToBreathe</a>
-            <span class="dot">•</span>
-            <a href="#">Podcasts</a>
-            <span class="dot">•</span>
-            <a href="#">Elections</a>
-          </div>
+    <div class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="topbar-left">
+          <span class="tb-date kn" id="tbDate">ಬೆಂಗಳೂರು</span>
+          <span class="tb-sep" aria-hidden="true"></span>
+          <a class="epaper kn" href="#"><span class="material-symbols-outlined">menu_book</span> ಇ-ಪೇಪರ್</a>
+          <span class="tb-sep" aria-hidden="true"></span>
+          <a class="epaper kn" href="#"><span class="material-symbols-outlined">podcasts</span> ಪಾಡ್‌ಕಾಸ್ಟ್</a>
         </div>
-        <div class="utility-right">
-          <div class="lang-toggle" role="group" aria-label="Language">
-            <button class="active" data-lang="EN">EN</button>
-            <button data-lang="HI">HI</button>
+        <div class="topbar-right">
+          <div class="socials" aria-label="Social links">
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 10h3l.5-3H13V5.5c0-.9.3-1.5 1.6-1.5H17V1.3C16.6 1.2 15.5 1 14.3 1 11.7 1 10 2.6 10 5.3V7H7v3h3v9h3v-9z"/></svg></a>
+            <a href="#" aria-label="X / Twitter"><svg viewBox="0 0 24 24"><path d="M17.5 3h3l-6.6 7.5L22 21h-6l-4.3-5.6L6.7 21H3.6l7-8L2.4 3h6.1l3.9 5.1L17.5 3zm-1 16h1.7L7.6 4.8H5.8L16.5 19z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 12s0-3-.4-4.4a2.6 2.6 0 0 0-1.8-1.8C19.3 5.4 12 5.4 12 5.4s-7.3 0-8.8.4A2.6 2.6 0 0 0 1.4 7.6C1 9 1 12 1 12s0 3 .4 4.4a2.6 2.6 0 0 0 1.8 1.8c1.5.4 8.8.4 8.8.4s7.3 0 8.8-.4a2.6 2.6 0 0 0 1.8-1.8C23 15 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
           </div>
-          <button class="icon-btn" id="searchToggle" aria-label="Search"><span class="material-symbols-outlined">search</span></button>
-          <button class="icon-btn theme-btn" id="themeToggle" aria-label="Toggle dark mode"><span class="material-symbols-outlined">dark_mode</span></button>
-          <a href="index.html#support" class="btn btn-ghost">Support Us</a>
-          <a href="index.html#subscribe" class="btn btn-solid">Subscribe</a>
+          <button class="icon-btn" data-theme-toggle aria-label="ಡಾರ್ಕ್ ಮೋಡ್" aria-pressed="false" style="color:#d6e5fa">
+            <span class="material-symbols-outlined">dark_mode</span>
+          </button>
         </div>
       </div>
     </div>
-    <div class="wrap masthead">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">TC</span>
-        <span class="brand-text">
-          <span class="brand-name">The Clarion</span>
-          <span class="brand-tag">Pay to keep news free</span>
-        </span>
-      </a>
-      <nav class="main-nav" id="mainNav" aria-label="Primary">
-        <a href="index.html">Home</a>
-        <a href="category.html" class="active">Investigations</a>
-        <a href="category.html">Ground Report</a>
-        <a href="category.html">Subscriber Only</a>
-        <a href="category.html">Podcasts</a>
-        <a href="category.html">Video</a>
-        <a href="category.html">Opinion</a>
-      </nav>
-      <button class="icon-btn menu-btn" id="menuToggle" aria-label="Menu" aria-expanded="false"><span class="material-symbols-outlined">menu</span></button>
+
+    <div class="masthead">
+      <div class="wrap masthead-inner">
+        <button class="icon-btn menu-toggle" data-open-drawer aria-label="ಮೆನು"><span class="material-symbols-outlined">menu</span></button>
+        <a href="index.html" class="brand" aria-label="ಕನ್ನಡ ಪ್ಲಾನೆಟ್ ಮುಖಪುಟ">
+          <span class="brand-mark">
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs><linearGradient id="kpBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6fd0"/><stop offset="1" stop-color="#112a52"/></linearGradient>
+              <linearGradient id="kpWarm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4972f"/><stop offset="1" stop-color="#e6322b"/></linearGradient></defs>
+              <ellipse cx="24" cy="24" rx="21" ry="9.5" fill="none" stroke="url(#kpBlue)" stroke-width="2.4" transform="rotate(-32 24 24)"/>
+              <circle cx="24" cy="24" r="12.4" fill="url(#kpBlue)"/><path d="M20.2 18 L31 24 L20.2 30 Z" fill="#fff"/>
+              <circle cx="39" cy="11" r="4.4" fill="url(#kpWarm)"/><path d="M37.7 9 L41 11 L37.7 13 Z" fill="#fff"/>
+              <circle cx="7" cy="36" r="2.4" fill="#e6322b"/>
+            </svg>
+          </span>
+          <span class="brand-text"><span class="brand-name kn">ಕನ್ನಡ <span class="planet">PLANET</span></span><span class="brand-tag">KannadaPlanet.com</span></span>
+        </a>
+        <div class="masthead-ad"><div class="ad-slot ad-728">Advertisement&nbsp;·&nbsp;468×60</div></div>
+        <div class="header-actions">
+          <button class="icon-btn" data-search-toggle aria-label="ಹುಡುಕಿ"><span class="material-symbols-outlined">search</span></button>
+          <a href="#" class="btn btn-warm btn-sm kn"><span class="material-symbols-outlined">bolt</span> ಲೈವ್ ಟಿವಿ</a>
+        </div>
+      </div>
     </div>
-    <div class="search-drawer" id="searchDrawer" hidden>
+
+    <div class="nav-wrap">
       <div class="wrap">
-        <form class="search-form" onsubmit="return false;">
-          <span class="material-symbols-outlined">search</span>
-          <input type="search" placeholder="Search investigations, reporters, topics…" aria-label="Search" />
-          <button type="submit" class="btn btn-solid">Go</button>
-        </form>
+        <nav class="main-nav kn" aria-label="ಮುಖ್ಯ ನ್ಯಾವಿಗೇಷನ್">
+          <a href="index.html"><span class="material-symbols-outlined">home</span> ಮುಖಪುಟ</a>
+          <a href="category.html" class="active">ಕರ್ನಾಟಕ</a>
+          <a href="category.html">ದೇಶ</a>
+          <a href="category.html">ವಿಶ್ವ</a>
+          <div class="has-sub">
+            <button>ಸಿನಿಮಾ <span class="material-symbols-outlined">expand_more</span></button>
+            <div class="sub-menu"><a href="category.html">ಸ್ಯಾಂಡಲ್‌ವುಡ್</a><a href="category.html">ಬಾಲಿವುಡ್</a><a href="category.html">ಟೆಲಿವಿಷನ್</a><a href="category.html">ಓಟಿಟಿ ವಿಮರ್ಶೆ</a></div>
+          </div>
+          <a href="category.html">ಕ್ರೀಡೆ</a>
+          <a href="category.html">ವಾಣಿಜ್ಯ</a>
+          <a href="category.html">ತಂತ್ರಜ್ಞಾನ</a>
+          <a href="category.html">ಜೀವನಶೈಲಿ</a>
+          <a href="category.html" class="nav-live"><span class="live-dot"></span> ವಿಡಿಯೋ</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="search-panel" id="searchPanel">
+      <div class="wrap search-inner">
+        <span class="material-symbols-outlined" style="color:var(--text-mute)">search</span>
+        <input type="search" class="kn" placeholder="ಸುದ್ದಿ, ವಿಷಯ ಅಥವಾ ವಿಡಿಯೋ ಹುಡುಕಿ…" aria-label="ಹುಡುಕಿ" />
+        <button class="btn btn-solid btn-sm kn">ಹುಡುಕಿ</button>
       </div>
     </div>
   </header>
 
-  <main class="wrap">
-    <!-- Breadcrumb -->
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="index.html">Home</a><span class="sep">›</span>
-      <span class="current">Investigations</span>
-    </nav>
-
-    <!-- Category hero -->
-    <section class="cat-hero">
-      <span class="cat-hero-eyebrow"><span class="sq"></span> The Desk</span>
-      <h1>Investigations</h1>
-      <p>Long-form, document-driven reporting that follows the money and the paperwork. Every investigation on this desk is funded by readers and accountable to no advertiser.</p>
-      <div class="cat-hero-foot">
-        <span class="cat-stat"><b>128</b> stories</span>
-        <span class="cat-stat"><b>9</b> reporters</span>
-        <button class="btn btn-solid"><span class="material-symbols-outlined">notifications</span> Follow this desk</button>
+  <main>
+    <!-- ============ CATEGORY HERO ============ -->
+    <section class="wrap" style="padding-top:1.4rem">
+      <div class="cat-hero">
+        <div class="wrap">
+          <div class="crumb kn"><a href="index.html">ಮುಖಪುಟ</a> › ಕರ್ನಾಟಕ</div>
+          <h1 class="kn">ಕರ್ನಾಟಕ ಸುದ್ದಿ</h1>
+          <p class="kn">ರಾಜ್ಯದ ಮೂಲೆ ಮೂಲೆಯ ತಾಜಾ ಸುದ್ದಿ, ರಾಜಕೀಯ ಬೆಳವಣಿಗೆಗಳು, ನಗರ ಸುದ್ದಿ ಮತ್ತು ಜನಸಾಮಾನ್ಯರ ಕಥೆಗಳು — ಒಂದೇ ಕಡೆ.</p>
+        </div>
       </div>
     </section>
 
-    <div class="cat-layout">
-      <!-- Main column -->
-      <div>
-        <div class="filter-bar">
-          <div class="filter-tabs" id="filterTabs" role="tablist">
-            <button class="active" data-filter="all">All</button>
-            <button data-filter="Public Purse">Public Purse</button>
-            <button data-filter="Environment">Environment</button>
-            <button data-filter="Press Freedom">Press Freedom</button>
-            <button data-filter="Legal">Legal</button>
-          </div>
-          <label class="sort-select">Sort
-            <select id="sortSelect">
-              <option value="new">Newest</option>
-              <option value="old">Oldest</option>
-              <option value="read">Most read</option>
-            </select>
-          </label>
+    <!-- ============ FILTER + GRID ============ -->
+    <section class="wrap section" style="padding-top:1.4rem">
+      <div class="filter-bar">
+        <button class="chip active kn">ಎಲ್ಲವೂ</button>
+        <button class="chip kn">ಬೆಂಗಳೂರು</button>
+        <button class="chip kn">ಮೈಸೂರು</button>
+        <button class="chip kn">ಕರಾವಳಿ</button>
+        <button class="chip kn">ಉತ್ತರ ಕರ್ನಾಟಕ</button>
+        <button class="chip kn">ಮಲೆನಾಡು</button>
+        <button class="chip kn">ರಾಜಕೀಯ</button>
+        <div class="filter-sort kn">
+          <span>ವಿಂಗಡಣೆ:</span>
+          <select aria-label="ವಿಂಗಡಣೆ"><option>ಇತ್ತೀಚಿನದು</option><option>ಹೆಚ್ಚು ಓದಿದ</option><option>ಹೆಚ್ಚು ಚರ್ಚೆ</option></select>
         </div>
-
-        <div class="cat-grid" id="catGrid"><!-- JS fills --></div>
-        <button class="btn btn-ghost load-more" id="loadMore">Load more stories</button>
       </div>
 
-      <!-- Sidebar -->
-      <aside>
-        <div class="sidebar-block">
-          <h3>Most Read</h3>
-          <nav class="mostread" id="mostRead"><!-- JS fills --></nav>
-        </div>
-        <div class="sidebar-block sidebar-news">
-          <h3>The Dispatch</h3>
-          <p>Our best investigations, in your inbox every morning. Free.</p>
-          <form class="news-form" id="newsForm">
-            <input type="email" placeholder="Your email" required aria-label="Email" />
-            <button type="submit" class="btn btn-solid">Join</button>
-          </form>
-          <p class="news-msg" id="newsMsg" role="status"></p>
-        </div>
-        <div class="sidebar-block">
-          <h3>Popular Tags</h3>
-          <div class="tagcloud">
-            <a class="tag" href="#">#Tenders</a>
-            <a class="tag" href="#">#AirQuality</a>
-            <a class="tag" href="#">#Courts</a>
-            <a class="tag" href="#">#Elections</a>
-            <a class="tag" href="#">#Climate</a>
-            <a class="tag" href="#">#Policing</a>
-            <a class="tag" href="#">#Budgets</a>
+      <div class="content-grid">
+        <!-- MAIN -->
+        <div>
+          <!-- lead feature -->
+          <article class="feature-main card reveal" style="margin-bottom:2rem">
+            <a href="article.html" class="thumb thumb-art ph-1" data-ico="account_balance"></a>
+            <span class="cat rajya kn" style="margin-top:.4rem">ಬೆಂಗಳೂರು</span>
+            <h2 class="card-title card-xl kn"><a href="article.html">ರಾಜ್ಯ ಬಜೆಟ್ 2026: ಕೃಷಿ, ಶಿಕ್ಷಣ ಮತ್ತು ಮೂಲಸೌಕರ್ಯಕ್ಕೆ ದಾಖಲೆ ಅನುದಾನ</a></h2>
+            <p class="card-dek kn">₹3.8 ಲಕ್ಷ ಕೋಟಿ ಗಾತ್ರದ ಬಜೆಟ್‌ನಲ್ಲಿ ಗ್ರಾಮೀಣ ಅಭಿವೃದ್ಧಿ ಮತ್ತು ಡಿಜಿಟಲ್ ಉದ್ಯೋಗ ಸೃಷ್ಟಿಗೆ ವಿಶೇಷ ಒತ್ತು ನೀಡಲಾಗಿದೆ.</p>
+            <div class="card-meta kn"><span class="time"><span class="material-symbols-outlined">schedule</span> 24 ನಿಮಿಷಗಳ ಹಿಂದೆ</span> • ಕನ್ನಡ ಪ್ಲಾನೆಟ್ ಡೆಸ್ಕ್</div>
+          </article>
+
+          <div class="grid grid-2" id="catGrid">
+            <article class="card card-md reveal"><a href="article.html" class="thumb thumb-art ph-2" data-ico="directions_subway"></a><span class="cat rajya kn">ಬೆಂಗಳೂರು</span><h3 class="card-title kn"><a href="article.html">ನಮ್ಮ ಮೆಟ್ರೊ ಹಳದಿ ಮಾರ್ಗ ಉದ್ಘಾಟನೆಗೆ ಸಿದ್ಧ</a></h3><div class="card-meta kn"><span class="material-symbols-outlined">schedule</span> 36 ನಿ.</div></article>
+            <article class="card card-md reveal"><a href="article.html" class="thumb thumb-art ph-5" data-ico="water_drop"></a><span class="cat rajya kn">ಮಂಗಳೂರು</span><h3 class="card-title kn"><a href="article.html">ಕರಾವಳಿಯಲ್ಲಿ ಭಾರೀ ಮಳೆ: ಮೀನುಗಾರರಿಗೆ ಎಚ್ಚರಿಕೆ</a></h3><div class="card-meta kn"><span class="material-symbols-outlined">schedule</span> 1 ಗಂ.</div></article>
+            <article class="card card-md reveal"><a href="article.html" class="thumb thumb-art ph-4" data-ico="school"></a><span class="cat rajya kn">ಮೈಸೂರು</span><h3 class="card-title kn"><a href="article.html">ಸರ್ಕಾರಿ ಶಾಲೆಗಳಿಗೆ ಉಚಿತ ಟ್ಯಾಬ್ಲೆಟ್ ವಿತರಣೆ ಆರಂಭ</a></h3><div class="card-meta kn"><span class="material-symbols-outlined">schedule</span> 2 ಗಂ.</div></article>
+            <article class="card card-md reveal"><a href="article.html" class="thumb thumb-art ph-7" data-ico="agriculture"></a><span class="cat rajya kn">ಹುಬ್ಬಳ್ಳಿ</span><h3 class="card-title kn"><a href="article.html">ರೈತರಿಗೆ ಬೆಳೆ ವಿಮೆ ಪರಿಹಾರ ನೇರ ಖಾತೆಗೆ ಜಮೆ</a></h3><div class="card-meta kn"><span class="material-symbols-outlined">schedule</span> 3 ಗಂ.</div></article>
+            <article class="card card-md reveal"><a href="article.html" class="thumb thumb-art ph-9" data-ico="gavel"></a><span class="cat rajya kn">ಕಲಬುರಗಿ</span><h3 class="card-title kn"><a href="article.html">ಹೈಕೋರ್ಟ್ ಪೀಠ: ಹೊಸ ನ್ಯಾಯಮೂರ್ತಿಗಳ ನೇಮಕ</a></h3><div class="card-meta kn"><span class="material-symbols-outlined">schedule</span> 4 ಗಂ.</div></article>
+            <article class="card card-md reveal"><a href="article.html" class="thumb thumb-art ph-3" data-ico="festival"></a><span class="cat rajya kn">ಹಾಸನ</span><h3 class="card-title kn"><a href="article.html">ಜಾನಪದ ಜಾತ್ರೆಗೆ ಲಕ್ಷಾಂತರ ಭಕ್ತರ ದಂಡು</a></h3><div class="card-meta kn"><span class="material-symbols-outlined">schedule</span> 5 ಗಂ.</div></article>
+            <article class="card card-md reveal"><a href="article.html" class="thumb thumb-art ph-6" data-ico="electric_bolt"></a><span class="cat rajya kn">ಬೆಳಗಾವಿ</span><h3 class="card-title kn"><a href="article.html">ವಿದ್ಯುತ್ ದರ ಪರಿಷ್ಕರಣೆ: ಗ್ರಾಹಕರ ಆಕ್ಷೇಪ</a></h3><div class="card-meta kn"><span class="material-symbols-outlined">schedule</span> 6 ಗಂ.</div></article>
+            <article class="card card-md reveal"><a href="article.html" class="thumb thumb-art ph-8" data-ico="local_hospital"></a><span class="cat rajya kn">ದಾವಣಗೆರೆ</span><h3 class="card-title kn"><a href="article.html">ಹೊಸ ಸೂಪರ್ ಸ್ಪೆಷಾಲಿಟಿ ಆಸ್ಪತ್ರೆ ಕಾಮಗಾರಿ ಆರಂಭ</a></h3><div class="card-meta kn"><span class="material-symbols-outlined">schedule</span> 7 ಗಂ.</div></article>
+            <article class="card card-md reveal"><a href="article.html" class="thumb thumb-art ph-1" data-ico="forest"></a><span class="cat rajya kn">ಶಿವಮೊಗ್ಗ</span><h3 class="card-title kn"><a href="article.html">ಮಲೆನಾಡಿನಲ್ಲಿ ಪರಿಸರ ಪ್ರವಾಸೋದ್ಯಮ ಉತ್ತೇಜನ</a></h3><div class="card-meta kn"><span class="material-symbols-outlined">schedule</span> 8 ಗಂ.</div></article>
+          </div>
+
+          <div class="load-more">
+            <button class="btn btn-outline kn" id="loadMore"><span class="material-symbols-outlined">autorenew</span> ಇನ್ನಷ್ಟು ಲೋಡ್ ಮಾಡಿ</button>
+          </div>
+
+          <!-- pagination -->
+          <div class="pager kn">
+            <a href="#" aria-label="ಹಿಂದಿನ"><span class="material-symbols-outlined">chevron_left</span></a>
+            <span class="current">1</span><a href="#">2</a><a href="#">3</a><span>…</span><a href="#">9</a>
+            <a href="#" aria-label="ಮುಂದಿನ"><span class="material-symbols-outlined">chevron_right</span></a>
           </div>
         </div>
-      </aside>
-    </div>
+
+        <!-- SIDEBAR -->
+        <aside>
+          <div class="aside-block">
+            <div class="aside-head kn"><span class="material-symbols-outlined">trending_up</span> ಈ ವಿಭಾಗದಲ್ಲಿ ಜನಪ್ರಿಯ</div>
+            <article class="row-card reveal"><span class="rank">1</span><div><h4 class="card-title kn"><a href="article.html">ಬೆಂಗಳೂರು ಸಂಚಾರ ದಟ್ಟಣೆಗೆ ಹೊಸ ಪರಿಹಾರ</a></h4><div class="card-meta kn">ಬೆಂಗಳೂರು</div></div></article>
+            <article class="row-card reveal"><span class="rank">2</span><div><h4 class="card-title kn"><a href="article.html">ರಾಜ್ಯ ಉದ್ಯೋಗ ಮೇಳ: ಸಾವಿರಾರು ಹುದ್ದೆ</a></h4><div class="card-meta kn">ಉದ್ಯೋಗ</div></div></article>
+            <article class="row-card reveal"><span class="rank">3</span><div><h4 class="card-title kn"><a href="article.html">ಕಾವೇರಿ ನೀರಾವರಿ ಯೋಜನೆಗೆ ಅನುಮೋದನೆ</a></h4><div class="card-meta kn">ನೀರಾವರಿ</div></div></article>
+            <article class="row-card reveal"><span class="rank">4</span><div><h4 class="card-title kn"><a href="article.html">ಹೊಸ ಕೈಗಾರಿಕಾ ನೀತಿ ಬಿಡುಗಡೆ</a></h4><div class="card-meta kn">ಕೈಗಾರಿಕೆ</div></div></article>
+          </div>
+
+          <div class="aside-block" style="padding:0;border:0;background:none;box-shadow:none">
+            <div class="ad-slot" style="width:100%;height:250px;border-radius:var(--radius)">Advertisement · 300×250</div>
+          </div>
+
+          <div class="aside-block newsletter">
+            <div class="aside-head kn"><span class="material-symbols-outlined" style="color:#fff">mail</span> ದಿನದ ಸುದ್ದಿ ಇಮೇಲ್‌ಗೆ</div>
+            <p class="kn">ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ಪ್ರಮುಖ ಸುದ್ದಿಗಳ ಸಾರಾಂಶ.</p>
+            <form data-demo data-msg="ಚಂದಾದಾರಿಕೆ ಯಶಸ್ವಿ! ಧನ್ಯವಾದಗಳು.">
+              <input type="email" class="kn" placeholder="ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ" required />
+              <button class="btn btn-warm btn-block kn" type="submit">ಉಚಿತ ಚಂದಾದಾರರಾಗಿ</button>
+              <small data-note class="kn" style="display:none;color:#9fe6c0;font-size:.82rem"></small>
+            </form>
+          </div>
+
+          <div class="aside-block">
+            <div class="aside-head kn"><span class="material-symbols-outlined">tag</span> ಜನಪ್ರಿಯ ಟ್ಯಾಗ್‌ಗಳು</div>
+            <div class="tags kn">
+              <a href="#" class="tag">ಬಜೆಟ್</a><a href="#" class="tag">ಮೆಟ್ರೊ</a><a href="#" class="tag">ಕಾವೇರಿ</a>
+              <a href="#" class="tag">ಶಿಕ್ಷಣ</a><a href="#" class="tag">ಉದ್ಯೋಗ</a><a href="#" class="tag">ರೈತ</a><a href="#" class="tag">ಹವಾಮಾನ</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
   </main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="site-footer">
-    <div class="wrap footer-grid">
+    <div class="wrap footer-top">
       <div class="footer-brand">
-        <div class="brand"><span class="brand-mark">TC</span><span class="brand-name light">The Clarion</span></div>
-        <p>When the public pays, the public is served. Independent media empowers democracy with fearless, verified reporting.</p>
-        <div class="footer-cta">
-          <a href="index.html#subscribe" class="btn btn-solid">Become a Subscriber</a>
-          <a href="#" class="btn btn-outline">Support a Project</a>
+        <span class="brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs><linearGradient id="kpBlueF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b94e6"/><stop offset="1" stop-color="#2f6fd0"/></linearGradient>
+              <linearGradient id="kpWarmF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4972f"/><stop offset="1" stop-color="#e6322b"/></linearGradient></defs>
+              <ellipse cx="24" cy="24" rx="21" ry="9.5" fill="none" stroke="url(#kpBlueF)" stroke-width="2.4" transform="rotate(-32 24 24)"/>
+              <circle cx="24" cy="24" r="12.4" fill="url(#kpBlueF)"/><path d="M20.2 18 L31 24 L20.2 30 Z" fill="#fff"/>
+              <circle cx="39" cy="11" r="4.4" fill="url(#kpWarmF)"/><path d="M37.7 9 L41 11 L37.7 13 Z" fill="#fff"/>
+              <circle cx="7" cy="36" r="2.4" fill="#e6322b"/>
+            </svg>
+          </span>
+          <span class="brand-text"><span class="brand-name kn" style="color:#fff">ಕನ್ನಡ <span class="planet">PLANET</span></span><span class="brand-tag">KannadaPlanet.com</span></span>
+        </span>
+        <p class="kn">ಕನ್ನಡಿಗರ ಸುದ್ದಿ ಜಗತ್ತು. ಕರ್ನಾಟಕ, ದೇಶ ಮತ್ತು ವಿಶ್ವದ ತಾಜಾ ಸುದ್ದಿ, ವಿಶ್ಲೇಷಣೆ ಹಾಗೂ ವಿಡಿಯೋ.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 10h3l.5-3H13V5.5c0-.9.3-1.5 1.6-1.5H17V1.3C16.6 1.2 15.5 1 14.3 1 11.7 1 10 2.6 10 5.3V7H7v3h3v9h3v-9z"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.5 3h3l-6.6 7.5L22 21h-6l-4.3-5.6L6.7 21H3.6l7-8L2.4 3h6.1l3.9 5.1L17.5 3zm-1 16h1.7L7.6 4.8H5.8L16.5 19z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 12s0-3-.4-4.4a2.6 2.6 0 0 0-1.8-1.8C19.3 5.4 12 5.4 12 5.4s-7.3 0-8.8.4A2.6 2.6 0 0 0 1.4 7.6C1 9 1 12 1 12s0 3 .4 4.4a2.6 2.6 0 0 0 1.8 1.8c1.5.4 8.8.4 8.8.4s7.3 0 8.8-.4a2.6 2.6 0 0 0 1.8-1.8C23 15 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
         </div>
       </div>
-      <div class="footer-col">
-        <h4>Desks &amp; Formats</h4>
-        <ul>
-          <li><a href="category.html">Investigative Series</a></li>
-          <li><a href="category.html">Ground Reports</a></li>
-          <li><a href="category.html">Podcasts</a></li>
-          <li><a href="category.html">Video</a></li>
-          <li><a href="category.html">Community Projects</a></li>
-          <li><a href="category.html">Subscriber Exclusives</a></li>
-        </ul>
-      </div>
-      <div class="footer-col newsletter">
-        <h4>The Dispatch Newsletter</h4>
-        <p>Uncensored, ad-free journalism in your inbox every morning.</p>
-        <form class="news-form" id="newsFormB">
-          <input type="email" placeholder="Enter your email" required aria-label="Email" />
-          <button type="submit" class="btn btn-solid">Subscribe</button>
-        </form>
-        <p class="news-msg" id="newsMsgB" role="status"></p>
-      </div>
+      <div class="footer-col kn"><h4>ವಿಭಾಗಗಳು</h4><a href="category.html">ಕರ್ನಾಟಕ</a><a href="category.html">ದೇಶ</a><a href="category.html">ವಿಶ್ವ</a><a href="category.html">ಸಿನಿಮಾ</a><a href="category.html">ಕ್ರೀಡೆ</a><a href="category.html">ವಾಣಿಜ್ಯ</a></div>
+      <div class="footer-col kn"><h4>ಹೆಚ್ಚು</h4><a href="category.html">ತಂತ್ರಜ್ಞಾನ</a><a href="category.html">ಜೀವನಶೈಲಿ</a><a href="category.html">ವಿಡಿಯೋ</a><a href="category.html">ಫೋಟೋ</a><a href="#">ಇ-ಪೇಪರ್</a><a href="#">ಪಾಡ್‌ಕಾಸ್ಟ್</a></div>
+      <div class="footer-col kn"><h4>ಕಂಪನಿ</h4><a href="#">ನಮ್ಮ ಬಗ್ಗೆ</a><a href="#">ಸಂಪರ್ಕ</a><a href="#">ಜಾಹೀರಾತು</a><a href="#">ವೃತ್ತಿ ಅವಕಾಶ</a><a href="#">ಖಾಸಗಿ ನೀತಿ</a><a href="#">ನಿಯಮಗಳು</a></div>
     </div>
-    <div class="wrap footer-base">
-      <span>© <span id="year"></span> The Clarion Media. All rights reserved. Completely ad-free.</span>
-      <div class="footer-legal">
-        <a href="#">Ownership</a><span>•</span><a href="#">Grievances</a><span>•</span><a href="#">Ethics</a><span>•</span><a href="#">Privacy</a><span>•</span><a href="#">Terms</a>
-      </div>
+    <div class="wrap footer-bottom">
+      <span class="kn">© 2026 ಕನ್ನಡ ಪ್ಲಾನೆಟ್ · KannadaPlanet.com — ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.</span>
+      <nav class="kn"><a href="#">ಖಾಸಗಿ ನೀತಿ</a><a href="#">ನಿಯಮಗಳು</a><a href="#">ಕುಕೀ ನೀತಿ</a><a href="#">ಸೈಟ್‌ಮ್ಯಾಪ್</a></nav>
     </div>
   </footer>
 
-  <button class="to-top" id="toTop" aria-label="Back to top"><span class="material-symbols-outlined">arrow_upward</span></button>
+  <button class="to-top" id="toTop" aria-label="ಮೇಲಕ್ಕೆ"><span class="material-symbols-outlined">arrow_upward</span></button>
+
+  <!-- ============ MOBILE DRAWER ============ -->
+  <div class="drawer" id="drawer">
+    <div class="drawer-scrim"></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <span class="brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs><linearGradient id="kpBlueD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f6fd0"/><stop offset="1" stop-color="#112a52"/></linearGradient>
+              <linearGradient id="kpWarmD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4972f"/><stop offset="1" stop-color="#e6322b"/></linearGradient></defs>
+              <ellipse cx="24" cy="24" rx="21" ry="9.5" fill="none" stroke="url(#kpBlueD)" stroke-width="2.4" transform="rotate(-32 24 24)"/>
+              <circle cx="24" cy="24" r="12.4" fill="url(#kpBlueD)"/><path d="M20.2 18 L31 24 L20.2 30 Z" fill="#fff"/>
+              <circle cx="39" cy="11" r="4.4" fill="url(#kpWarmD)"/><path d="M37.7 9 L41 11 L37.7 13 Z" fill="#fff"/>
+              <circle cx="7" cy="36" r="2.4" fill="#e6322b"/>
+            </svg>
+          </span>
+          <span class="brand-name kn" style="font-size:1.25rem">ಕನ್ನಡ <span class="planet">PLANET</span></span>
+        </span>
+        <button class="icon-btn" data-close-drawer aria-label="ಮುಚ್ಚಿ"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <nav class="drawer-nav kn">
+        <a href="index.html">ಮುಖಪುಟ <span class="material-symbols-outlined">chevron_right</span></a>
+        <a href="category.html">ಕರ್ನಾಟಕ <span class="material-symbols-outlined">chevron_right</span></a>
+        <a href="category.html">ದೇಶ <span class="material-symbols-outlined">chevron_right</span></a>
+        <a href="category.html">ವಿಶ್ವ <span class="material-symbols-outlined">chevron_right</span></a>
+        <a href="category.html">ಸಿನಿಮಾ <span class="material-symbols-outlined">chevron_right</span></a>
+        <a href="category.html">ಕ್ರೀಡೆ <span class="material-symbols-outlined">chevron_right</span></a>
+        <a href="category.html">ವಾಣಿಜ್ಯ <span class="material-symbols-outlined">chevron_right</span></a>
+        <a href="category.html">ತಂತ್ರಜ್ಞಾನ <span class="material-symbols-outlined">chevron_right</span></a>
+        <a href="category.html">ಜೀವನಶೈಲಿ <span class="material-symbols-outlined">chevron_right</span></a>
+        <a href="category.html" class="nav-live" style="color:var(--red)">ವಿಡಿಯೋ <span class="live-dot"></span></a>
+      </nav>
+      <div class="drawer-foot"><a href="#" class="btn btn-warm btn-block kn"><span class="material-symbols-outlined">bolt</span> ಲೈವ್ ಟಿವಿ</a></div>
+    </div>
+  </div>
+
   <script src="js/script.js"></script>
+  <script>
+    // demo "load more" — reveals a clone batch
+    (function () {
+      var btn = document.getElementById("loadMore");
+      var grid = document.getElementById("catGrid");
+      if (!btn || !grid) return;
+      var clicks = 0;
+      btn.addEventListener("click", function () {
+        clicks++;
+        var cards = grid.querySelectorAll(".card");
+        cards.forEach(function (c) {
+          var clone = c.cloneNode(true);
+          clone.classList.add("reveal", "in");
+          grid.appendChild(clone);
+        });
+        if (clicks >= 2) { btn.style.display = "none"; }
+      });
+    })();
+  </script>
 </body>
 </html>

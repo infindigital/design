@@ -1,273 +1,222 @@
 <!DOCTYPE html>
-<html lang="kn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ರಾಜ್ಯ ಬಜೆಟ್ 2026: ಕೃಷಿ, ಶಿಕ್ಷಣ ಮತ್ತು ಮೂಲಸೌಕರ್ಯಕ್ಕೆ ದಾಖಲೆ ಅನುದಾನ — ಕನ್ನಡ ಪ್ಲಾನೆಟ್</title>
-  <meta name="description" content="₹3.8 ಲಕ್ಷ ಕೋಟಿ ಗಾತ್ರದ ಕರ್ನಾಟಕ ಬಜೆಟ್ 2026ರ ಪ್ರಮುಖ ಅಂಶಗಳು, ಹಂಚಿಕೆ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ — ಕನ್ನಡ ಪ್ಲಾನೆಟ್." />
+  <title>The price of the giant flags — The Clarion</title>
+  <meta name="description" content="We combed through three consecutive tenders to reveal why long-term estimates for the city's giant flags have soared even as unit costs were claimed to fall." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div class="progress-bar" id="progressBar"></div>
+  <div class="reading-progress" id="readingProgress"></div>
 
   <!-- ============ HEADER ============ -->
   <header class="site-header">
-    <div class="topbar">
-      <div class="wrap topbar-inner">
-        <div class="topbar-left">
-          <span class="tb-date kn" id="tbDate">ಬೆಂಗಳೂರು</span>
-          <span class="tb-sep" aria-hidden="true"></span>
-          <a class="epaper kn" href="#"><span class="material-symbols-outlined">menu_book</span> ಇ-ಪೇಪರ್</a>
-          <span class="tb-sep" aria-hidden="true"></span>
-          <a class="epaper kn" href="#"><span class="material-symbols-outlined">podcasts</span> ಪಾಡ್‌ಕಾಸ್ಟ್</a>
-        </div>
-        <div class="topbar-right">
-          <div class="socials" aria-label="Social links">
-            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 10h3l.5-3H13V5.5c0-.9.3-1.5 1.6-1.5H17V1.3C16.6 1.2 15.5 1 14.3 1 11.7 1 10 2.6 10 5.3V7H7v3h3v9h3v-9z"/></svg></a>
-            <a href="#" aria-label="X / Twitter"><svg viewBox="0 0 24 24"><path d="M17.5 3h3l-6.6 7.5L22 21h-6l-4.3-5.6L6.7 21H3.6l7-8L2.4 3h6.1l3.9 5.1L17.5 3zm-1 16h1.7L7.6 4.8H5.8L16.5 19z"/></svg></a>
-            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 12s0-3-.4-4.4a2.6 2.6 0 0 0-1.8-1.8C19.3 5.4 12 5.4 12 5.4s-7.3 0-8.8.4A2.6 2.6 0 0 0 1.4 7.6C1 9 1 12 1 12s0 3 .4 4.4a2.6 2.6 0 0 0 1.8 1.8c1.5.4 8.8.4 8.8.4s7.3 0 8.8-.4a2.6 2.6 0 0 0 1.8-1.8C23 15 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
+    <div class="utility-bar">
+      <div class="wrap utility-inner">
+        <div class="utility-left">
+          <span class="util-date" id="todayDate">Loading…</span>
+          <span class="divider" aria-hidden="true"></span>
+          <div class="trending">
+            <span class="trending-label">Trending</span>
+            <a href="category.html">#FightToBreathe</a>
+            <span class="dot">•</span>
+            <a href="category.html">Podcasts</a>
+            <span class="dot">•</span>
+            <a href="category.html">Elections</a>
           </div>
-          <button class="icon-btn" data-theme-toggle aria-label="ಡಾರ್ಕ್ ಮೋಡ್" aria-pressed="false" style="color:#d6e5fa"><span class="material-symbols-outlined">dark_mode</span></button>
+        </div>
+        <div class="utility-right">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button class="active" data-lang="EN">EN</button>
+            <button data-lang="HI">HI</button>
+          </div>
+          <button class="icon-btn" id="searchToggle" aria-label="Search"><span class="material-symbols-outlined">search</span></button>
+          <button class="icon-btn theme-btn" id="themeToggle" aria-label="Toggle dark mode"><span class="material-symbols-outlined">dark_mode</span></button>
+          <a href="index.html#support" class="btn btn-ghost">Support Us</a>
+          <a href="index.html#subscribe" class="btn btn-solid">Subscribe</a>
         </div>
       </div>
     </div>
-
-    <div class="masthead">
-      <div class="wrap masthead-inner">
-        <button class="icon-btn menu-toggle" data-open-drawer aria-label="ಮೆನು"><span class="material-symbols-outlined">menu</span></button>
-        <a href="index.html" class="brand" aria-label="ಕನ್ನಡ ಪ್ಲಾನೆಟ್ ಮುಖಪುಟ">
-          <span class="brand-logo-wrap"><img src="images/logo.webp" alt="ಕನ್ನಡ ಪ್ಲಾನೆಟ್ · KannadaPlanet.com" class="brand-logo" width="327" height="50" /></span>
-          
-        </a>
-        <div class="masthead-ad"><div class="ad-slot ad-728">Advertisement&nbsp;·&nbsp;468×60</div></div>
-        <div class="header-actions">
-          <button class="icon-btn" data-search-toggle aria-label="ಹುಡುಕಿ"><span class="material-symbols-outlined">search</span></button>
-          <a href="#" class="btn btn-warm btn-sm kn"><span class="material-symbols-outlined">bolt</span> ಲೈವ್ ಟಿವಿ</a>
-        </div>
-      </div>
+    <div class="wrap masthead">
+      <a href="index.html" class="brand" aria-label="KannadaPlanet.com"><img src="images/logo.webp" alt="ಕನ್ನಡ ಪ್ಲಾನೆಟ್ · KannadaPlanet.com" class="brand-logo" width="300" height="46" /></a>
+      <nav class="main-nav" id="mainNav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="category.html" class="active">Investigations</a>
+        <a href="category.html">Ground Report</a>
+        <a href="category.html">Subscriber Only</a>
+        <a href="category.html">Podcasts</a>
+        <a href="category.html">Video</a>
+        <a href="category.html">Opinion</a>
+      </nav>
+      <button class="icon-btn menu-btn" id="menuToggle" aria-label="Menu" aria-expanded="false"><span class="material-symbols-outlined">menu</span></button>
     </div>
-
-    <div class="nav-wrap">
+    <div class="search-drawer" id="searchDrawer" hidden>
       <div class="wrap">
-        <nav class="main-nav kn" aria-label="ಮುಖ್ಯ ನ್ಯಾವಿಗೇಷನ್">
-          <a href="index.html"><span class="material-symbols-outlined">home</span> ಮುಖಪುಟ</a>
-          <a href="category.html" class="active">ಕರ್ನಾಟಕ</a>
-          <a href="category.html">ದೇಶ</a>
-          <a href="category.html">ವಿಶ್ವ</a>
-          <div class="has-sub"><button>ಸಿನಿಮಾ <span class="material-symbols-outlined">expand_more</span></button>
-            <div class="sub-menu"><a href="category.html">ಸ್ಯಾಂಡಲ್‌ವುಡ್</a><a href="category.html">ಬಾಲಿವುಡ್</a><a href="category.html">ಟೆಲಿವಿಷನ್</a><a href="category.html">ಓಟಿಟಿ ವಿಮರ್ಶೆ</a></div></div>
-          <a href="category.html">ಕ್ರೀಡೆ</a>
-          <a href="category.html">ವಾಣಿಜ್ಯ</a>
-          <a href="category.html">ತಂತ್ರಜ್ಞಾನ</a>
-          <a href="category.html">ಜೀವನಶೈಲಿ</a>
-          <a href="category.html" class="nav-live"><span class="live-dot"></span> ವಿಡಿಯೋ</a>
-        </nav>
-      </div>
-    </div>
-
-    <div class="search-panel" id="searchPanel">
-      <div class="wrap search-inner">
-        <span class="material-symbols-outlined" style="color:var(--text-mute)">search</span>
-        <input type="search" class="kn" placeholder="ಸುದ್ದಿ, ವಿಷಯ ಅಥವಾ ವಿಡಿಯೋ ಹುಡುಕಿ…" aria-label="ಹುಡುಕಿ" />
-        <button class="btn btn-solid btn-sm kn">ಹುಡುಕಿ</button>
+        <form class="search-form" onsubmit="return false;">
+          <span class="material-symbols-outlined">search</span>
+          <input type="search" placeholder="Search investigations, reporters, topics…" aria-label="Search" />
+          <button type="submit" class="btn btn-solid">Go</button>
+        </form>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <nav class="breadcrumb kn" aria-label="Breadcrumb">
-      <a href="index.html">ಮುಖಪುಟ</a><span class="material-symbols-outlined">chevron_right</span>
-      <a href="category.html">ಕರ್ನಾಟಕ</a><span class="material-symbols-outlined">chevron_right</span>
-      <span>ಬಜೆಟ್ 2026</span>
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span class="sep">›</span>
+      <a href="category.html">Investigations</a><span class="sep">›</span>
+      <span class="current">Public Purse</span>
     </nav>
 
-    <div class="article-wrap">
-      <!-- ========== ARTICLE ========== -->
-      <article>
-        <header class="article-head">
-          <span class="cat rajya kn">ಕರ್ನಾಟಕ · ಬಜೆಟ್</span>
-          <h1 class="kn">ರಾಜ್ಯ ಬಜೆಟ್ 2026: ಕೃಷಿ, ಶಿಕ್ಷಣ ಮತ್ತು ಮೂಲಸೌಕರ್ಯಕ್ಕೆ ದಾಖಲೆ ಅನುದಾನ</h1>
-          <p class="article-dek kn">₹3.8 ಲಕ್ಷ ಕೋಟಿ ಗಾತ್ರದ ಈ ಬಾರಿಯ ಬಜೆಟ್‌ನಲ್ಲಿ ಗ್ರಾಮೀಣ ಅಭಿವೃದ್ಧಿ, ಡಿಜಿಟಲ್ ಉದ್ಯೋಗ ಸೃಷ್ಟಿ ಮತ್ತು ಸಾರಿಗೆ ಮೂಲಸೌಕರ್ಯಕ್ಕೆ ಆದ್ಯತೆ ನೀಡಲಾಗಿದೆ.</p>
+    <article class="article">
+      <header class="article-head">
+        <span class="article-kicker"><span class="material-symbols-outlined">lan</span> Public Purse · Tenders &amp; Contracts</span>
+        <h1 class="article-title">The price of the giant flags: replaced every month, a bigger bill with each new tender</h1>
+        <p class="article-dek">Five hundred monumental flag installations were estimated to cost around ₹200 crore to install and maintain. We combed through three consecutive tenders to reveal why long-term estimates have soared — even as unit costs were claimed to fall.</p>
 
+        <div class="article-meta">
           <div class="byline">
-            <span class="avatar">ಪ್ರ</span>
+            <span class="avatar">SG</span>
             <div>
-              <div class="b-name kn">ಪ್ರಕಾಶ್ ಹೆಗಡೆ</div>
-              <div class="b-meta kn">ಹಿರಿಯ ವರದಿಗಾರ · ಕನ್ನಡ ಪ್ಲಾನೆಟ್ · 30 ನವೆಂಬರ್ 2026, 11:20 AM IST</div>
-            </div>
-            <div class="byline-actions">
-              <a class="share-btn wa" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/></svg></a>
-              <a class="share-btn fb" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13 10h3l.5-3H13V5.5c0-.9.3-1.5 1.6-1.5H17V1.3C16.6 1.2 15.5 1 14.3 1 11.7 1 10 2.6 10 5.3V7H7v3h3v9h3v-9z"/></svg></a>
-              <a class="share-btn tw" href="#" aria-label="X"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.5 3h3l-6.6 7.5L22 21h-6l-4.3-5.6L6.7 21H3.6l7-8L2.4 3h6.1l3.9 5.1L17.5 3z"/></svg></a>
-              <button class="share-btn cp" data-copy aria-label="ಲಿಂಕ್ ನಕಲಿಸಿ"><span class="material-symbols-outlined" style="font-size:1rem">link</span></button>
+              <p class="author">Samarth Grover</p>
+              <p class="meta">Staff Reporter · Published Oct 26, 2024 · 8 min read</p>
             </div>
           </div>
-        </header>
+          <div class="share">
+            <span class="share-label">Share</span>
+            <a class="share-btn" href="#" aria-label="Share on X" data-share="x"><span class="material-symbols-outlined">close</span></a>
+            <a class="share-btn" href="#" aria-label="Share on Facebook" data-share="fb"><span class="material-symbols-outlined">thumb_up</span></a>
+            <a class="share-btn" href="#" aria-label="Share on WhatsApp" data-share="wa"><span class="material-symbols-outlined">chat</span></a>
+            <button class="share-btn" id="copyLink" aria-label="Copy link"><span class="material-symbols-outlined">link</span></button>
+          </div>
+        </div>
+      </header>
 
-        <figure class="article-hero">
-          <span class="thumb thumb-art ph-1" data-ico="account_balance"></span>
-          <figcaption class="figcap kn">ವಿಧಾನಸಭೆಯಲ್ಲಿ ಬಜೆಟ್ ಮಂಡಿಸಿದ ಮುಖ್ಯಮಂತ್ರಿ. (ಸಾಂಕೇತಿಕ ಚಿತ್ರ · ಕನ್ನಡ ಪ್ಲಾನೆಟ್)</figcaption>
+      <div class="article-hero" style="--img: linear-gradient(135deg,#8a2d0e,#c9641f 55%,#e9b27a)" role="img" aria-label="A giant national flag on a concrete dais"></div>
+      <p class="article-figcap">A monumental flag installation on a central dais. Photo illustration · The Clarion</p>
+
+      <div class="prose">
+        <p>When the civic body first announced a plan to raise 500 monumental flags across the city, the gesture was framed as a matter of pride. Two years and three tenders later, the accounting tells a more complicated story — one of fabric that frays within weeks, estimates that balloon between bids, and a maintenance bill that quietly outgrows the cost of the flags themselves.</p>
+
+        <p>Documents reviewed by The Clarion show that the long-term budget projection rose from an initial ₹140 crore to just under ₹200 crore across successive rounds, even as the stated per-unit replacement cost was revised <em>downward</em>. The apparent contradiction, officials concede, comes down to one line item: how often each flag must be swapped.</p>
+
+        <h2>Why the fabric does not last</h2>
+        <p>In areas where the air quality index routinely crosses 400, the polyester weave used for the installations degrades far faster than the original specification assumed. Internal notes attached to the second tender recommend a mandatory 30-day replacement cycle in the worst-affected zones — a schedule that multiplies annual fabric spend by a factor of three.</p>
+
+        <blockquote>"The flag is not the expense. The expense is the calendar on which the flag must die and be reborn."</blockquote>
+
+        <p>That calendar, buried in an annexure, is where the money goes. A single installation in a high-pollution corridor can consume a dozen replacement panels a year, each requiring a crane, a crew and a traffic diversion.</p>
+
+        <h3>The 42% gap</h3>
+        <p>More striking is the spread between bids. Across the maintenance consortium proposals we examined, quoted rates deviated from the municipal baseline estimate by as much as 42% — a range wide enough that officials privately describe the figures as "difficult to compare like for like."</p>
+
+        <div class="keybox">
+          <h4>What our review found</h4>
+          <ul>
+            <li><span class="material-symbols-outlined">check_circle</span> Fabric degradation in severe AQI conditions triggers mandatory 30-day swaps in the worst zones.</li>
+            <li><span class="material-symbols-outlined">check_circle</span> Maintenance bids showed up to 42% deviation from the baseline municipal estimate.</li>
+            <li><span class="material-symbols-outlined">check_circle</span> Long-term projections rose ~₹60 crore even as unit replacement costs were revised down.</li>
+          </ul>
+        </div>
+
+        <p>The second tender introduced a clause allowing the contractor to invoice for "weather-driven emergency replacements" outside the fixed schedule — an open-ended category that accounts for a growing share of recent claims.</p>
+
+        <figure>
+          <div class="fig-img" style="--img: linear-gradient(135deg,#2a3344,#53647e)"></div>
+          <figcaption>Replacement panels are stored at a municipal depot ahead of the monthly swap cycle. Photo illustration · The Clarion</figcaption>
         </figure>
 
-        <div class="article-body kn">
-          <p><b>ಬೆಂಗಳೂರು:</b> ರಾಜ್ಯ ಸರ್ಕಾರ ಇಂದು ವಿಧಾನಸಭೆಯಲ್ಲಿ 2026–27ನೇ ಸಾಲಿನ ಬಜೆಟ್ ಮಂಡಿಸಿದ್ದು, ಒಟ್ಟು ₹3.8 ಲಕ್ಷ ಕೋಟಿ ಗಾತ್ರದ ಈ ಆಯವ್ಯಯದಲ್ಲಿ ಕೃಷಿ, ಶಿಕ್ಷಣ ಮತ್ತು ಮೂಲಸೌಕರ್ಯ ವಲಯಗಳಿಗೆ ದಾಖಲೆ ಪ್ರಮಾಣದ ಅನುದಾನ ಘೋಷಿಸಲಾಗಿದೆ.</p>
+        <p class="pull-quote">"Unit costs fell. The bill went up. Both statements are true — and that is the whole problem."
+          <cite>— A procurement official, speaking on condition of anonymity</cite>
+        </p>
 
-          <p>ಗ್ರಾಮೀಣ ಅಭಿವೃದ್ಧಿ ಮತ್ತು ಡಿಜಿಟಲ್ ಉದ್ಯೋಗ ಸೃಷ್ಟಿಯನ್ನು ಈ ಬಾರಿಯ ಬಜೆಟ್‌ನ ಕೇಂದ್ರಬಿಂದುವಾಗಿ ಇರಿಸಲಾಗಿದೆ. ಯುವಕರಿಗೆ ಕೌಶಲ್ಯ ತರಬೇತಿ ಹಾಗೂ ಸ್ಟಾರ್ಟ್‌ಅಪ್‌ಗಳಿಗೆ ಉತ್ತೇಜನ ನೀಡುವ ಹಲವು ಹೊಸ ಯೋಜನೆಗಳನ್ನು ಪ್ರಕಟಿಸಲಾಗಿದೆ.</p>
+        <h2>What happens next</h2>
+        <p>A third tender, now in its evaluation stage, proposes shifting to a treated weave the manufacturer claims will double panel life. If the claim holds, it could flatten the replacement curve that has driven costs. If it does not, the city will have locked in a higher baseline for a problem it has yet to solve.</p>
 
-          <div class="key-points">
-            <h4 class="kn"><span class="material-symbols-outlined">lightbulb</span> ಪ್ರಮುಖ ಅಂಶಗಳು</h4>
-            <ul class="kn">
-              <li><span class="material-symbols-outlined">check_circle</span> ಕೃಷಿ ಮತ್ತು ನೀರಾವರಿಗೆ ₹48,000 ಕೋಟಿ ಹಂಚಿಕೆ</li>
-              <li><span class="material-symbols-outlined">check_circle</span> ಸರ್ಕಾರಿ ಶಾಲೆಗಳ ಡಿಜಿಟಲೀಕರಣಕ್ಕೆ ₹12,500 ಕೋಟಿ</li>
-              <li><span class="material-symbols-outlined">check_circle</span> ಬೆಂಗಳೂರು ಉಪನಗರ ರೈಲು ಯೋಜನೆಗೆ ಹೆಚ್ಚುವರಿ ನಿಧಿ</li>
-              <li><span class="material-symbols-outlined">check_circle</span> 2 ಲಕ್ಷ ಹೊಸ ಉದ್ಯೋಗ ಸೃಷ್ಟಿ ಗುರಿ</li>
-            </ul>
-          </div>
+        <p>The civic body did not respond to a detailed questionnaire before publication. We will update this report if a response is received.</p>
 
-          <h2 class="kn">ಕೃಷಿ ವಲಯಕ್ಕೆ ಆದ್ಯತೆ</h2>
-          <p>ರಾಜ್ಯದ ಆರ್ಥಿಕತೆಯ ಬೆನ್ನೆಲುಬಾಗಿರುವ ಕೃಷಿ ವಲಯಕ್ಕೆ ₹48,000 ಕೋಟಿ ಮೀಸಲಿಡಲಾಗಿದೆ. ಸೂಕ್ಷ್ಮ ನೀರಾವರಿ, ಸಾವಯವ ಕೃಷಿ ಹಾಗೂ ರೈತರಿಗೆ ಬಡ್ಡಿ ರಹಿತ ಸಾಲ ಸೌಲಭ್ಯ ಮುಂದುವರಿಸಲಾಗಿದೆ. ಹವಾಮಾನ ಆಧಾರಿತ ಬೆಳೆ ವಿಮೆ ಯೋಜನೆಯನ್ನು ರಾಜ್ಯದ ಎಲ್ಲಾ ಜಿಲ್ಲೆಗಳಿಗೆ ವಿಸ್ತರಿಸುವ ಘೋಷಣೆಯೂ ಆಗಿದೆ.</p>
-
-          <blockquote class="kn">"ಈ ಬಜೆಟ್ ಕೇವಲ ಅಂಕಿ-ಅಂಶಗಳದ್ದಲ್ಲ; ಇದು ಕರ್ನಾಟಕದ ಪ್ರತಿಯೊಬ್ಬ ರೈತ, ವಿದ್ಯಾರ್ಥಿ ಮತ್ತು ಯುವಕನ ಕನಸುಗಳಿಗೆ ನೀಡಿದ ಭರವಸೆ."</blockquote>
-
-          <div class="pull-ad"><div class="ad-slot ad-inline">Advertisement · 728×90</div></div>
-
-          <h2 class="kn">ಶಿಕ್ಷಣ ಮತ್ತು ಡಿಜಿಟಲ್ ಮೂಲಸೌಕರ್ಯ</h2>
-          <p>ಸರ್ಕಾರಿ ಶಾಲೆಗಳ ಡಿಜಿಟಲೀಕರಣಕ್ಕೆ ₹12,500 ಕೋಟಿ ಮೀಸಲಿಡಲಾಗಿದ್ದು, ಪ್ರತಿ ತಾಲ್ಲೂಕಿಗೆ ಒಂದು ಮಾದರಿ ಡಿಜಿಟಲ್ ಶಾಲೆ ಸ್ಥಾಪಿಸುವ ಗುರಿ ಹೊಂದಲಾಗಿದೆ. ಗ್ರಾಮೀಣ ಪ್ರದೇಶಗಳಲ್ಲಿ ಹೈಸ್ಪೀಡ್ ಇಂಟರ್‌ನೆಟ್ ಸಂಪರ್ಕ ಕಲ್ಪಿಸುವ ಯೋಜನೆಗೂ ವಿಶೇಷ ಅನುದಾನ ಘೋಷಿಸಲಾಗಿದೆ.</p>
-
-          <h3 class="kn">ಸಾರಿಗೆ ಮತ್ತು ನಗರಾಭಿವೃದ್ಧಿ</h3>
-          <p>ಬೆಂಗಳೂರು ಉಪನಗರ ರೈಲು ಯೋಜನೆಗೆ ಹೆಚ್ಚುವರಿ ನಿಧಿ ಒದಗಿಸಲಾಗಿದ್ದು, ನಮ್ಮ ಮೆಟ್ರೊ ಹಂತ-3ರ ಕಾಮಗಾರಿಯನ್ನು ವೇಗಗೊಳಿಸಲಾಗುವುದು. ಎರಡು ಮತ್ತು ಮೂರನೇ ಹಂತದ ನಗರಗಳಲ್ಲಿ ಸ್ಮಾರ್ಟ್ ಸಿಟಿ ಯೋಜನೆಗಳನ್ನು ಮುಂದುವರಿಸುವ ಘೋಷಣೆಯೂ ಆಗಿದೆ.</p>
-
-          <ul class="bullets kn">
-            <li>ಗ್ರಾಮೀಣ ರಸ್ತೆ ಅಭಿವೃದ್ಧಿಗೆ ₹22,000 ಕೋಟಿ</li>
-            <li>ನವೀಕರಿಸಬಹುದಾದ ಇಂಧನ ಯೋಜನೆಗಳಿಗೆ ಉತ್ತೇಜನ</li>
-            <li>ಮಹಿಳಾ ಸ್ವಸಹಾಯ ಸಂಘಗಳಿಗೆ ವಿಶೇಷ ಸಾಲ ಪ್ಯಾಕೇಜ್</li>
-          </ul>
-
-          <p>ವಿರೋಧ ಪಕ್ಷಗಳು ಬಜೆಟ್‌ನ ಕೆಲವು ಅಂಶಗಳ ಬಗ್ಗೆ ಆಕ್ಷೇಪ ವ್ಯಕ್ತಪಡಿಸಿದ್ದರೂ, ಒಟ್ಟಾರೆ ಅಭಿವೃದ್ಧಿಪರ ದೃಷ್ಟಿಕೋನದ ಬಗ್ಗೆ ಆರ್ಥಿಕ ತಜ್ಞರು ಸಕಾರಾತ್ಮಕ ಪ್ರತಿಕ್ರಿಯೆ ನೀಡಿದ್ದಾರೆ. ಬಜೆಟ್ ಮೇಲಿನ ಸಂಪೂರ್ಣ ಚರ್ಚೆ ಮುಂದಿನ ವಾರ ನಡೆಯಲಿದೆ.</p>
+        <div class="inline-cta">
+          <h3>This reporting took three weeks and zero advertisers.</h3>
+          <p>The Clarion is funded entirely by readers. Keep investigations like this one free to read.</p>
+          <a href="index.html#subscribe" class="btn btn-dark">Subscribe from ₹300/mo</a>
         </div>
 
-        <!-- tags -->
-        <div class="article-tags tags kn">
-          <a href="#" class="tag">ಬಜೆಟ್ 2026</a><a href="#" class="tag">ಕರ್ನಾಟಕ ಸರ್ಕಾರ</a>
-          <a href="#" class="tag">ಕೃಷಿ</a><a href="#" class="tag">ಶಿಕ್ಷಣ</a><a href="#" class="tag">ಮೂಲಸೌಕರ್ಯ</a>
-        </div>
+        <ul class="tags">
+          <a class="tag" href="category.html">#PublicPurse</a>
+          <a class="tag" href="category.html">#Tenders</a>
+          <a class="tag" href="category.html">#CivicBody</a>
+          <a class="tag" href="category.html">#AirQuality</a>
+          <a class="tag" href="category.html">#Procurement</a>
+        </ul>
 
-        <!-- foot share -->
-        <div class="article-foot-share kn">
-          <b>ಈ ಸುದ್ದಿ ಹಂಚಿಕೊಳ್ಳಿ:</b>
-          <a class="share-btn wa" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/></svg></a>
-          <a class="share-btn fb" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13 10h3l.5-3H13V5.5c0-.9.3-1.5 1.6-1.5H17V1.3C16.6 1.2 15.5 1 14.3 1 11.7 1 10 2.6 10 5.3V7H7v3h3v9h3v-9z"/></svg></a>
-          <a class="share-btn tw" href="#" aria-label="X"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.5 3h3l-6.6 7.5L22 21h-6l-4.3-5.6L6.7 21H3.6l7-8L2.4 3h6.1l3.9 5.1L17.5 3z"/></svg></a>
-          <button class="share-btn cp" data-copy aria-label="ಲಿಂಕ್ ನಕಲಿಸಿ"><span class="material-symbols-outlined" style="font-size:1rem">link</span></button>
-          <button class="btn btn-outline btn-sm kn" data-share style="margin-left:auto"><span class="material-symbols-outlined">share</span> ಹಂಚಿಕೊಳ್ಳಿ</button>
-        </div>
-
-        <!-- author box -->
-        <div class="opinion-card kn" style="flex-direction:row;align-items:center;gap:1rem;margin-top:1.4rem">
-          <span class="avatar" style="width:3.4rem;height:3.4rem;font-size:1.2rem">ಪ್ರ</span>
+        <div class="author-card">
+          <span class="avatar">SG</span>
           <div>
-            <div class="name" style="font-family:var(--f-disp);font-weight:800;font-size:1.05rem">ಪ್ರಕಾಶ್ ಹೆಗಡೆ</div>
-            <p style="margin:.2rem 0 0;font-size:.9rem;color:var(--text-soft)">ಕನ್ನಡ ಪ್ಲಾನೆಟ್‌ನ ಹಿರಿಯ ವರದಿಗಾರ. ರಾಜ್ಯ ರಾಜಕೀಯ ಮತ್ತು ಆರ್ಥಿಕ ವಿಷಯಗಳ ಕುರಿತು 12 ವರ್ಷಗಳ ವರದಿ ಅನುಭವ.</p>
+            <h4>Samarth Grover</h4>
+            <p class="role">Staff Reporter · Public Purse</p>
+            <p>Samarth covers government spending, tenders and contracts. He has spent the last year tracking how civic budgets are drafted, revised and defended.</p>
+            <a href="category.html" class="btn btn-ghost follow">View all stories</a>
           </div>
         </div>
+      </div>
+    </article>
 
-        <!-- related -->
-        <section style="margin-top:2.4rem">
-          <div class="section-head"><h2 class="section-title kn"><span class="material-symbols-outlined">newsmode</span> ಸಂಬಂಧಿತ ಸುದ್ದಿ</h2></div>
-          <div class="grid grid-3">
-            <article class="card card-sm reveal"><a href="article.html" class="thumb thumb-art ph-2" data-ico="agriculture"></a><span class="cat rajya kn">ಕೃಷಿ</span><h3 class="card-title kn"><a href="article.html">ಬೆಳೆ ವಿಮೆ ಪರಿಹಾರ ನೇರ ಖಾತೆಗೆ ಜಮೆ</a></h3></article>
-            <article class="card card-sm reveal"><a href="article.html" class="thumb thumb-art ph-5" data-ico="directions_subway"></a><span class="cat rajya kn">ಬೆಂಗಳೂರು</span><h3 class="card-title kn"><a href="article.html">ಮೆಟ್ರೊ ಹಳದಿ ಮಾರ್ಗ ಉದ್ಘಾಟನೆಗೆ ಸಿದ್ಧ</a></h3></article>
-            <article class="card card-sm reveal"><a href="article.html" class="thumb thumb-art ph-4" data-ico="school"></a><span class="cat rajya kn">ಶಿಕ್ಷಣ</span><h3 class="card-title kn"><a href="article.html">ಸರ್ಕಾರಿ ಶಾಲೆಗಳಿಗೆ ಉಚಿತ ಟ್ಯಾಬ್ಲೆಟ್</a></h3></article>
-          </div>
-        </section>
-      </article>
-
-      <!-- ========== SIDEBAR ========== -->
-      <aside>
-        <div class="sticky-side">
-          <div class="aside-block">
-            <div class="aside-head kn"><span class="material-symbols-outlined">trending_up</span> ಹೆಚ್ಚು ಓದಿದ</div>
-            <article class="row-card reveal"><span class="rank">1</span><div><h4 class="card-title kn"><a href="article.html">ಚಿನ್ನದ ಬೆಲೆ ಸಾರ್ವಕಾಲಿಕ ಗರಿಷ್ಠ ಮಟ್ಟಕ್ಕೆ</a></h4><div class="card-meta kn">ವಾಣಿಜ್ಯ</div></div></article>
-            <article class="row-card reveal"><span class="rank">2</span><div><h4 class="card-title kn"><a href="article.html">ಹೊಸ ಶಿಕ್ಷಣ ನೀತಿ: ಪೋಷಕರ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರ</a></h4><div class="card-meta kn">ಶಿಕ್ಷಣ</div></div></article>
-            <article class="row-card reveal"><span class="rank">3</span><div><h4 class="card-title kn"><a href="article.html">ಕನ್ನಡ ಚಿತ್ರರಂಗದ ಹಿರಿಯ ನಟನಿಗೆ ಪ್ರಶಸ್ತಿ</a></h4><div class="card-meta kn">ಸಿನಿಮಾ</div></div></article>
-            <article class="row-card reveal"><span class="rank">4</span><div><h4 class="card-title kn"><a href="article.html">ಐಪಿಎಲ್ ಹರಾಜು: ಕನ್ನಡಿಗ ಆಟಗಾರರಿಗೆ ಬೇಡಿಕೆ</a></h4><div class="card-meta kn">ಕ್ರೀಡೆ</div></div></article>
-          </div>
-
-          <div class="aside-block" style="padding:0;border:0;background:none;box-shadow:none">
-            <div class="ad-slot" style="width:100%;height:600px;border-radius:var(--radius)">Advertisement · 300×600</div>
-          </div>
-
-          <div class="aside-block newsletter">
-            <div class="aside-head kn"><span class="material-symbols-outlined" style="color:#fff">mail</span> ದಿನದ ಸುದ್ದಿ ಇಮೇಲ್‌ಗೆ</div>
-            <p class="kn">ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ಪ್ರಮುಖ ಸುದ್ದಿಗಳ ಸಾರಾಂಶ.</p>
-            <form data-demo data-msg="ಚಂದಾದಾರಿಕೆ ಯಶಸ್ವಿ! ಧನ್ಯವಾದಗಳು.">
-              <input type="email" class="kn" placeholder="ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ" required />
-              <button class="btn btn-warm btn-block kn" type="submit">ಉಚಿತ ಚಂದಾದಾರರಾಗಿ</button>
-              <small data-note class="kn" style="display:none;color:#9fe6c0;font-size:.82rem"></small>
-            </form>
-          </div>
-        </div>
-      </aside>
-    </div>
+    <!-- Related -->
+    <section class="related">
+      <div class="section-head">
+        <div class="section-title"><span class="section-bar"></span><h2>More from Investigations</h2></div>
+        <a href="category.html" class="view-all">View all <span class="material-symbols-outlined">arrow_forward</span></a>
+      </div>
+      <div class="story-grid" id="relatedGrid"><!-- JS fills --></div>
+    </section>
   </main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="site-footer">
-    <div class="wrap footer-top">
+    <div class="wrap footer-grid">
       <div class="footer-brand">
-        <span class="brand">
-          <span class="brand-logo-wrap"><img src="images/logo.webp" alt="ಕನ್ನಡ ಪ್ಲಾನೆಟ್ · KannadaPlanet.com" class="brand-logo" width="327" height="50" /></span>
-          
-        </span>
-        <p class="kn">ಕನ್ನಡಿಗರ ಸುದ್ದಿ ಜಗತ್ತು. ಕರ್ನಾಟಕ, ದೇಶ ಮತ್ತು ವಿಶ್ವದ ತಾಜಾ ಸುದ್ದಿ, ವಿಶ್ಲೇಷಣೆ ಹಾಗೂ ವಿಡಿಯೋ.</p>
-        <div class="footer-socials">
-          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 10h3l.5-3H13V5.5c0-.9.3-1.5 1.6-1.5H17V1.3C16.6 1.2 15.5 1 14.3 1 11.7 1 10 2.6 10 5.3V7H7v3h3v9h3v-9z"/></svg></a>
-          <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.5 3h3l-6.6 7.5L22 21h-6l-4.3-5.6L6.7 21H3.6l7-8L2.4 3h6.1l3.9 5.1L17.5 3zm-1 16h1.7L7.6 4.8H5.8L16.5 19z"/></svg></a>
-          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 12s0-3-.4-4.4a2.6 2.6 0 0 0-1.8-1.8C19.3 5.4 12 5.4 12 5.4s-7.3 0-8.8.4A2.6 2.6 0 0 0 1.4 7.6C1 9 1 12 1 12s0 3 .4 4.4a2.6 2.6 0 0 0 1.8 1.8c1.5.4 8.8.4 8.8.4s7.3 0 8.8-.4a2.6 2.6 0 0 0 1.8-1.8C23 15 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
+        <div class="brand"><span class="brand-logo-wrap"><img src="images/logo.webp" alt="ಕನ್ನಡ ಪ್ಲಾನೆಟ್ · KannadaPlanet.com" class="brand-logo" width="300" height="46" /></span></div>
+        <p>When the public pays, the public is served. Independent media empowers democracy with fearless, verified reporting.</p>
+        <div class="footer-cta">
+          <a href="index.html#subscribe" class="btn btn-solid">Become a Subscriber</a>
+          <a href="#" class="btn btn-outline">Support a Project</a>
         </div>
       </div>
-      <div class="footer-col kn"><h4>ವಿಭಾಗಗಳು</h4><a href="category.html">ಕರ್ನಾಟಕ</a><a href="category.html">ದೇಶ</a><a href="category.html">ವಿಶ್ವ</a><a href="category.html">ಸಿನಿಮಾ</a><a href="category.html">ಕ್ರೀಡೆ</a><a href="category.html">ವಾಣಿಜ್ಯ</a></div>
-      <div class="footer-col kn"><h4>ಹೆಚ್ಚು</h4><a href="category.html">ತಂತ್ರಜ್ಞಾನ</a><a href="category.html">ಜೀವನಶೈಲಿ</a><a href="category.html">ವಿಡಿಯೋ</a><a href="category.html">ಫೋಟೋ</a><a href="#">ಇ-ಪೇಪರ್</a><a href="#">ಪಾಡ್‌ಕಾಸ್ಟ್</a></div>
-      <div class="footer-col kn"><h4>ಕಂಪನಿ</h4><a href="#">ನಮ್ಮ ಬಗ್ಗೆ</a><a href="#">ಸಂಪರ್ಕ</a><a href="#">ಜಾಹೀರಾತು</a><a href="#">ವೃತ್ತಿ ಅವಕಾಶ</a><a href="#">ಖಾಸಗಿ ನೀತಿ</a><a href="#">ನಿಯಮಗಳು</a></div>
+      <div class="footer-col">
+        <h4>Desks &amp; Formats</h4>
+        <ul>
+          <li><a href="category.html">Investigative Series</a></li>
+          <li><a href="category.html">Ground Reports</a></li>
+          <li><a href="category.html">Podcasts</a></li>
+          <li><a href="category.html">Video</a></li>
+          <li><a href="category.html">Community Projects</a></li>
+          <li><a href="category.html">Subscriber Exclusives</a></li>
+        </ul>
+      </div>
+      <div class="footer-col newsletter">
+        <h4>The Dispatch Newsletter</h4>
+        <p>Uncensored, ad-free journalism in your inbox every morning.</p>
+        <form class="news-form" id="newsForm">
+          <input type="email" placeholder="Enter your email" required aria-label="Email" />
+          <button type="submit" class="btn btn-solid">Subscribe</button>
+        </form>
+        <p class="news-msg" id="newsMsg" role="status"></p>
+      </div>
     </div>
-    <div class="wrap footer-bottom">
-      <span class="kn">© 2026 ಕನ್ನಡ ಪ್ಲಾನೆಟ್ · KannadaPlanet.com — ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.</span>
-      <nav class="kn"><a href="#">ಖಾಸಗಿ ನೀತಿ</a><a href="#">ನಿಯಮಗಳು</a><a href="#">ಕುಕೀ ನೀತಿ</a><a href="#">ಸೈಟ್‌ಮ್ಯಾಪ್</a></nav>
+    <div class="wrap footer-base">
+      <span>© <span id="year"></span> The Clarion Media. All rights reserved. Completely ad-free.</span>
+      <div class="footer-legal">
+        <a href="#">Ownership</a><span>•</span><a href="#">Grievances</a><span>•</span><a href="#">Ethics</a><span>•</span><a href="#">Privacy</a><span>•</span><a href="#">Terms</a>
+      </div>
     </div>
   </footer>
 
-  <button class="to-top" id="toTop" aria-label="ಮೇಲಕ್ಕೆ"><span class="material-symbols-outlined">arrow_upward</span></button>
-
-  <!-- ============ MOBILE DRAWER ============ -->
-  <div class="drawer" id="drawer">
-    <div class="drawer-scrim"></div>
-    <div class="drawer-panel">
-      <div class="drawer-head">
-        <span class="brand">
-          <span class="brand-logo-wrap"><img src="images/logo.webp" alt="ಕನ್ನಡ ಪ್ಲಾನೆಟ್ · KannadaPlanet.com" class="brand-logo" width="327" height="50" /></span>
-          
-        </span>
-        <button class="icon-btn" data-close-drawer aria-label="ಮುಚ್ಚಿ"><span class="material-symbols-outlined">close</span></button>
-      </div>
-      <nav class="drawer-nav kn">
-        <a href="index.html">ಮುಖಪುಟ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html">ಕರ್ನಾಟಕ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html">ದೇಶ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html">ವಿಶ್ವ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html">ಸಿನಿಮಾ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html">ಕ್ರೀಡೆ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html">ವಾಣಿಜ್ಯ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html">ತಂತ್ರಜ್ಞಾನ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html">ಜೀವನಶೈಲಿ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html" class="nav-live" style="color:var(--red)">ವಿಡಿಯೋ <span class="live-dot"></span></a>
-      </nav>
-      <div class="drawer-foot"><a href="#" class="btn btn-warm btn-block kn"><span class="material-symbols-outlined">bolt</span> ಲೈವ್ ಟಿವಿ</a></div>
-    </div>
-  </div>
-
+  <button class="to-top" id="toTop" aria-label="Back to top"><span class="material-symbols-outlined">arrow_upward</span></button>
   <script src="js/script.js"></script>
 </body>
 </html>

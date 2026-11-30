@@ -1,486 +1,268 @@
 <!DOCTYPE html>
-<html lang="kn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ಕನ್ನಡ ಪ್ಲಾನೆಟ್ — ಕನ್ನಡಿಗರ ಸುದ್ದಿ ಜಗತ್ತು | KannadaPlanet.com</title>
-  <meta name="description" content="ಕನ್ನಡ ಪ್ಲಾನೆಟ್ — ಕರ್ನಾಟಕ, ದೇಶ, ವಿಶ್ವ, ಸಿನಿಮಾ, ಕ್ರೀಡೆ, ವಾಣಿಜ್ಯ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಕುರಿತ ತಾಜಾ ಸುದ್ದಿ, ವಿಡಿಯೋ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ. KannadaPlanet.com." />
-  <meta property="og:title" content="ಕನ್ನಡ ಪ್ಲಾನೆಟ್ — KannadaPlanet.com" />
-  <meta property="og:type" content="website" />
+  <title>The Clarion — Pay to keep news free</title>
+  <meta name="description" content="The Clarion is an independent, ad-free newsroom. Investigations, ground reports, podcasts and opinion — funded by readers, not advertisers." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-
   <!-- ============ HEADER ============ -->
-  <header class="site-header">
-    <!-- top utility bar -->
-    <div class="topbar">
-      <div class="wrap topbar-inner">
-        <div class="topbar-left">
-          <span class="tb-date kn" id="tbDate">ಬೆಂಗಳೂರು</span>
-          <span class="tb-sep" aria-hidden="true"></span>
-          <a class="epaper kn" href="#"><span class="material-symbols-outlined">menu_book</span> ಇ-ಪೇಪರ್</a>
-          <span class="tb-sep" aria-hidden="true"></span>
-          <a class="epaper kn" href="#"><span class="material-symbols-outlined">podcasts</span> ಪಾಡ್‌ಕಾಸ್ಟ್</a>
-        </div>
-        <div class="topbar-right">
-          <div class="socials" aria-label="Social links">
-            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 10h3l.5-3H13V5.5c0-.9.3-1.5 1.6-1.5H17V1.3C16.6 1.2 15.5 1 14.3 1 11.7 1 10 2.6 10 5.3V7H7v3h3v9h3v-9z"/></svg></a>
-            <a href="#" aria-label="X / Twitter"><svg viewBox="0 0 24 24"><path d="M17.5 3h3l-6.6 7.5L22 21h-6l-4.3-5.6L6.7 21H3.6l7-8L2.4 3h6.1l3.9 5.1L17.5 3zm-1 16h1.7L7.6 4.8H5.8L16.5 19z"/></svg></a>
-            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 12s0-3-.4-4.4a2.6 2.6 0 0 0-1.8-1.8C19.3 5.4 12 5.4 12 5.4s-7.3 0-8.8.4A2.6 2.6 0 0 0 1.4 7.6C1 9 1 12 1 12s0 3 .4 4.4a2.6 2.6 0 0 0 1.8 1.8c1.5.4 8.8.4 8.8.4s7.3 0 8.8-.4a2.6 2.6 0 0 0 1.8-1.8C23 15 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
-            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zM12 6.9A5.1 5.1 0 1 0 17.1 12 5.1 5.1 0 0 0 12 6.9zm0 8.4A3.3 3.3 0 1 1 15.3 12 3.3 3.3 0 0 1 12 15.3zm5.3-8.6a1.2 1.2 0 1 0 1.2 1.2 1.2 1.2 0 0 0-1.2-1.2z"/></svg></a>
+  <header class="site-header" id="siteHeader">
+    <!-- Utility bar -->
+    <div class="utility-bar">
+      <div class="wrap utility-inner">
+        <div class="utility-left">
+          <span class="util-date" id="todayDate">Loading…</span>
+          <span class="divider" aria-hidden="true"></span>
+          <div class="trending">
+            <span class="trending-label">Trending</span>
+            <a href="#">#FightToBreathe</a>
+            <span class="dot">•</span>
+            <a href="#">Podcasts</a>
+            <span class="dot">•</span>
+            <a href="#">Elections</a>
           </div>
-          <button class="icon-btn" data-theme-toggle aria-label="ಡಾರ್ಕ್ ಮೋಡ್" aria-pressed="false" style="color:#d6e5fa">
-            <span class="material-symbols-outlined">dark_mode</span>
-          </button>
         </div>
-      </div>
-    </div>
-
-    <!-- masthead -->
-    <div class="masthead">
-      <div class="wrap masthead-inner">
-        <button class="icon-btn menu-toggle" data-open-drawer aria-label="ಮೆನು">
-          <span class="material-symbols-outlined">menu</span>
-        </button>
-        <a href="index.html" class="brand" aria-label="ಕನ್ನಡ ಪ್ಲಾನೆಟ್ ಮುಖಪುಟ">
-          <span class="brand-logo-wrap"><img src="images/logo.webp" alt="ಕನ್ನಡ ಪ್ಲಾನೆಟ್ · KannadaPlanet.com" class="brand-logo" width="327" height="50" /></span>
-          
-        </a>
-
-        <div class="masthead-ad">
-          <div class="ad-slot ad-728">Advertisement&nbsp;·&nbsp;468×60</div>
-        </div>
-
-        <div class="header-actions">
-          <button class="icon-btn" data-search-toggle aria-label="ಹುಡುಕಿ">
+        <div class="utility-right">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button class="active" data-lang="EN">EN</button>
+            <button data-lang="HI">HI</button>
+          </div>
+          <button class="icon-btn" id="searchToggle" aria-label="Search">
             <span class="material-symbols-outlined">search</span>
           </button>
-          <a href="#" class="btn btn-warm btn-sm kn"><span class="material-symbols-outlined">bolt</span> ಲೈವ್ ಟಿವಿ</a>
+          <button class="icon-btn theme-btn" id="themeToggle" aria-label="Toggle dark mode">
+            <span class="material-symbols-outlined">dark_mode</span>
+          </button>
+          <a href="#support" class="btn btn-ghost">Support Us</a>
+          <a href="#subscribe" class="btn btn-solid">Subscribe</a>
         </div>
       </div>
     </div>
 
-    <!-- primary nav -->
-    <div class="nav-wrap">
-      <div class="wrap">
-        <nav class="main-nav kn" aria-label="ಮುಖ್ಯ ನ್ಯಾವಿಗೇಷನ್">
-          <a href="index.html" class="active"><span class="material-symbols-outlined">home</span> ಮುಖಪುಟ</a>
-          <a href="category.html">ಕರ್ನಾಟಕ</a>
-          <a href="category.html">ದೇಶ</a>
-          <a href="category.html">ವಿಶ್ವ</a>
-          <div class="has-sub">
-            <button>ಸಿನಿಮಾ <span class="material-symbols-outlined">expand_more</span></button>
-            <div class="sub-menu">
-              <a href="category.html">ಸ್ಯಾಂಡಲ್‌ವುಡ್</a>
-              <a href="category.html">ಬಾಲಿವುಡ್</a>
-              <a href="category.html">ಟೆಲಿವಿಷನ್</a>
-              <a href="category.html">ಓಟಿಟಿ ವಿಮರ್ಶೆ</a>
-            </div>
-          </div>
-          <a href="category.html">ಕ್ರೀಡೆ</a>
-          <a href="category.html">ವಾಣಿಜ್ಯ</a>
-          <a href="category.html">ತಂತ್ರಜ್ಞಾನ</a>
-          <a href="category.html">ಜೀವನಶೈಲಿ</a>
-          <a href="category.html" class="nav-live"><span class="live-dot"></span> ವಿಡಿಯೋ</a>
-        </nav>
-      </div>
+    <!-- Masthead + nav -->
+    <div class="wrap masthead">
+      <a href="index.html" class="brand" aria-label="KannadaPlanet.com"><img src="images/logo.webp" alt="ಕನ್ನಡ ಪ್ಲಾನೆಟ್ · KannadaPlanet.com" class="brand-logo" width="300" height="46" /></a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary">
+        <a href="index.html" class="active">Home</a>
+        <a href="category.html">Investigations</a>
+        <a href="category.html">Ground Report</a>
+        <a href="category.html">Subscriber Only</a>
+        <a href="category.html">Podcasts</a>
+        <a href="category.html">Video</a>
+        <a href="category.html">Opinion</a>
+      </nav>
+
+      <button class="icon-btn menu-btn" id="menuToggle" aria-label="Menu" aria-expanded="false">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
     </div>
 
-    <!-- search panel -->
-    <div class="search-panel" id="searchPanel">
-      <div class="wrap search-inner">
-        <span class="material-symbols-outlined" style="color:var(--text-mute)">search</span>
-        <input type="search" class="kn" placeholder="ಸುದ್ದಿ, ವಿಷಯ ಅಥವಾ ವಿಡಿಯೋ ಹುಡುಕಿ…" aria-label="ಹುಡುಕಿ" />
-        <button class="btn btn-solid btn-sm kn">ಹುಡುಕಿ</button>
+    <!-- Search drawer -->
+    <div class="search-drawer" id="searchDrawer" hidden>
+      <div class="wrap">
+        <form class="search-form" onsubmit="return false;">
+          <span class="material-symbols-outlined">search</span>
+          <input type="search" placeholder="Search investigations, reporters, topics…" aria-label="Search" />
+          <button type="submit" class="btn btn-solid">Go</button>
+        </form>
       </div>
     </div>
   </header>
 
-  <!-- ============ BREAKING TICKER ============ -->
+  <!-- Breaking ticker -->
   <div class="ticker">
     <div class="wrap ticker-inner">
-      <span class="ticker-label kn"><span class="material-symbols-outlined">campaign</span> ಬ್ರೇಕಿಂಗ್</span>
-      <div class="ticker-track">
-        <div class="ticker-move kn">
-          <a href="article.html">ವಿಧಾನಸಭೆ ಅಧಿವೇಶನ: ಇಂದು ಬಜೆಟ್ ಮೇಲೆ ಚರ್ಚೆ ಆರಂಭ</a>
-          <a href="article.html">ಬೆಂಗಳೂರು ಮೆಟ್ರೊ ಹಳದಿ ಮಾರ್ಗ ಡಿಸೆಂಬರ್‌ನಲ್ಲಿ ಆರಂಭ</a>
-          <a href="article.html">ಭಾರತ vs ಆಸ್ಟ್ರೇಲಿಯಾ: ಎರಡನೇ ಟೆಸ್ಟ್‌ನಲ್ಲಿ ಭಾರತ ಮುನ್ನಡೆ</a>
-          <a href="article.html">ರಾಜ್ಯದಲ್ಲಿ ಮುಂದಿನ ಮೂರು ದಿನ ಮಳೆ ಸಾಧ್ಯತೆ: ಹವಾಮಾನ ಇಲಾಖೆ</a>
-          <a href="article.html">ಹೊಸ ಸ್ಯಾಂಡಲ್‌ವುಡ್ ಚಿತ್ರ ಬಾಕ್ಸ್ ಆಫೀಸ್‌ನಲ್ಲಿ ದಾಖಲೆ</a>
-          <!-- duplicate for seamless loop -->
-          <a href="article.html">ವಿಧಾನಸಭೆ ಅಧಿವೇಶನ: ಇಂದು ಬಜೆಟ್ ಮೇಲೆ ಚರ್ಚೆ ಆರಂಭ</a>
-          <a href="article.html">ಬೆಂಗಳೂರು ಮೆಟ್ರೊ ಹಳದಿ ಮಾರ್ಗ ಡಿಸೆಂಬರ್‌ನಲ್ಲಿ ಆರಂಭ</a>
-          <a href="article.html">ಭಾರತ vs ಆಸ್ಟ್ರೇಲಿಯಾ: ಎರಡನೇ ಟೆಸ್ಟ್‌ನಲ್ಲಿ ಭಾರತ ಮುನ್ನಡೆ</a>
-          <a href="article.html">ರಾಜ್ಯದಲ್ಲಿ ಮುಂದಿನ ಮೂರು ದಿನ ಮಳೆ ಸಾಧ್ಯತೆ: ಹವಾಮಾನ ಇಲಾಖೆ</a>
-          <a href="article.html">ಹೊಸ ಸ್ಯಾಂಡಲ್‌ವುಡ್ ಚಿತ್ರ ಬಾಕ್ಸ್ ಆಫೀಸ್‌ನಲ್ಲಿ ದಾಖಲೆ</a>
-        </div>
+      <span class="ticker-flag"><span class="pulse"></span> Breaking</span>
+      <div class="ticker-track" id="tickerTrack">
+        <span>SC questions government over delay in filling vacant tribunals; next hearing Friday.</span>
       </div>
+      <span class="ticker-meta">Ad-free journalism</span>
     </div>
   </div>
 
-  <main>
+  <main class="wrap">
     <!-- ============ HERO ============ -->
-    <section class="wrap hero">
-      <div class="hero-grid">
-        <article class="hero-lead reveal">
-          <a href="article.html" class="thumb thumb-art ph-1" data-ico="account_balance" aria-label="ಪ್ರಮುಖ ಸುದ್ದಿ"></a>
-          <div class="overlay"></div>
-          <div class="hero-copy kn">
-            <span class="cat rajya">ಕರ್ನಾಟಕ</span>
-            <h1><a href="article.html">ರಾಜ್ಯ ಬಜೆಟ್ 2026: ಕೃಷಿ, ಶಿಕ್ಷಣ ಮತ್ತು ಮೂಲಸೌಕರ್ಯಕ್ಕೆ ದಾಖಲೆ ಅನುದಾನ</a></h1>
-            <p>ಮುಖ್ಯಮಂತ್ರಿಗಳು ಮಂಡಿಸಿದ ₹3.8 ಲಕ್ಷ ಕೋಟಿ ಗಾತ್ರದ ಬಜೆಟ್‌ನಲ್ಲಿ ಗ್ರಾಮೀಣ ಅಭಿವೃದ್ಧಿ ಮತ್ತು ಡಿಜಿಟಲ್ ಉದ್ಯೋಗ ಸೃಷ್ಟಿಗೆ ವಿಶೇಷ ಒತ್ತು.</p>
-            <div class="card-meta"><span class="time"><span class="material-symbols-outlined">schedule</span> 24 ನಿಮಿಷಗಳ ಹಿಂದೆ</span> • <span>ಬೆಂಗಳೂರು</span></div>
-          </div>
-        </article>
-
-        <div class="hero-side">
-          <article class="card reveal">
-            <a href="article.html" class="thumb thumb-art ph-3" data-ico="movie"></a>
-            <div class="card-body kn">
-              <span class="cat sinima">ಸಿನಿಮಾ</span>
-              <h3 class="card-title card-sm"><a href="article.html">ಹೊಸ ಚಿತ್ರ ₹100 ಕೋಟಿ ಕ್ಲಬ್‌ಗೆ; ನಟನ ಅಭಿಮಾನಿಗಳ ಸಂಭ್ರಮ</a></h3>
-              <div class="card-meta"><span class="time"><span class="material-symbols-outlined">schedule</span> 1 ಗಂಟೆ ಹಿಂದೆ</span></div>
-            </div>
-          </article>
-          <article class="card reveal">
-            <a href="article.html" class="thumb thumb-art ph-4" data-ico="sports_cricket"></a>
-            <div class="card-body kn">
-              <span class="cat kreede">ಕ್ರೀಡೆ</span>
-              <h3 class="card-title card-sm"><a href="article.html">ಭಾರತ ತಂಡಕ್ಕೆ ಕನ್ನಡಿಗ ಆಟಗಾರನ ಆಯ್ಕೆ; ಚೊಚ್ಚಲ ಅವಕಾಶ</a></h3>
-              <div class="card-meta"><span class="time"><span class="material-symbols-outlined">schedule</span> 2 ಗಂಟೆ ಹಿಂದೆ</span></div>
-            </div>
-          </article>
-          <article class="card reveal">
-            <a href="article.html" class="thumb thumb-art ph-5" data-ico="memory"></a>
-            <div class="card-body kn">
-              <span class="cat tantra">ತಂತ್ರಜ್ಞಾನ</span>
-              <h3 class="card-title card-sm"><a href="article.html">ಬೆಂಗಳೂರಿನ ಸ್ಟಾರ್ಟ್‌ಅಪ್‌ಗೆ ₹500 ಕೋಟಿ ಹೂಡಿಕೆ ಘೋಷಣೆ</a></h3>
-              <div class="card-meta"><span class="time"><span class="material-symbols-outlined">schedule</span> 3 ಗಂಟೆ ಹಿಂದೆ</span></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ LATEST + SIDEBAR ============ -->
-    <section class="wrap section">
-      <div class="content-grid">
-        <!-- MAIN COLUMN -->
-        <div>
-          <div class="section-head">
-            <h2 class="section-title kn"><span class="material-symbols-outlined">bolt</span> ತಾಜಾ ಸುದ್ದಿ</h2>
-            <a href="category.html" class="see-all kn">ಎಲ್ಲವೂ <span class="material-symbols-outlined">arrow_forward</span></a>
-          </div>
-
-          <div class="grid grid-4" style="margin-bottom:2rem">
-            <article class="card card-sm reveal">
-              <a href="article.html" class="thumb thumb-art ph-7" data-ico="public"></a>
-              <span class="cat desha kn">ದೇಶ</span>
-              <h3 class="card-title kn"><a href="article.html">ಕೇಂದ್ರ ಸಂಪುಟದಿಂದ ಹೊಸ ರೈಲ್ವೆ ಯೋಜನೆಗೆ ಅನುಮೋದನೆ</a></h3>
-              <div class="card-meta kn"><span class="time"><span class="material-symbols-outlined">schedule</span> 18 ನಿ.</span> • ನವದೆಹಲಿ</div>
-            </article>
-            <article class="card card-sm reveal">
-              <a href="article.html" class="thumb thumb-art ph-2" data-ico="agriculture"></a>
-              <span class="cat rajya kn">ಕರ್ನಾಟಕ</span>
-              <h3 class="card-title kn"><a href="article.html">ರೈತರಿಗೆ ಬೆಳೆ ವಿಮೆ ಪರಿಹಾರ ನೇರ ಖಾತೆಗೆ ಜಮೆ</a></h3>
-              <div class="card-meta kn"><span class="time"><span class="material-symbols-outlined">schedule</span> 42 ನಿ.</span> • ಹುಬ್ಬಳ್ಳಿ</div>
-            </article>
-            <article class="card card-sm reveal">
-              <a href="article.html" class="thumb thumb-art ph-6" data-ico="play_circle"></a>
-              <span class="cat video kn">ವಿಡಿಯೋ</span>
-              <h3 class="card-title kn"><a href="article.html">ವಿಶೇಷ ಸಂದರ್ಶನ: ಯುವ ಉದ್ಯಮಿಯ ಯಶೋಗಾಥೆ</a></h3>
-              <div class="card-meta kn"><span class="time"><span class="material-symbols-outlined">schedule</span> 1 ಗಂ.</span> • ಪ್ಲಾನೆಟ್ ಟಿವಿ</div>
-            </article>
-            <article class="card card-sm reveal">
-              <a href="article.html" class="thumb thumb-art ph-8" data-ico="restaurant"></a>
-              <span class="cat jeevana kn">ಜೀವನಶೈಲಿ</span>
-              <h3 class="card-title kn"><a href="article.html">ಚಳಿಗಾಲದಲ್ಲಿ ಆರೋಗ್ಯ ಕಾಪಾಡಿಕೊಳ್ಳಲು 7 ಸುಲಭ ಸಲಹೆ</a></h3>
-              <div class="card-meta kn"><span class="time"><span class="material-symbols-outlined">schedule</span> 2 ಗಂ.</span> • ಆರೋಗ್ಯ</div>
-            </article>
-          </div>
-
-          <div class="divider-wide"></div>
-
-          <!-- feature split -->
-          <div class="section-head">
-            <h2 class="section-title kn"><span class="material-symbols-outlined">location_city</span> ಕರ್ನಾಟಕ</h2>
-            <a href="category.html" class="see-all kn">ಎಲ್ಲವೂ <span class="material-symbols-outlined">arrow_forward</span></a>
-          </div>
-          <div class="feature-split" style="margin-bottom:2rem">
-            <article class="feature-main card reveal">
-              <a href="article.html" class="thumb thumb-art ph-1" data-ico="directions_subway"></a>
-              <span class="cat rajya kn">ಬೆಂಗಳೂರು</span>
-              <h3 class="card-title card-lg kn"><a href="article.html">ನಮ್ಮ ಮೆಟ್ರೊ ಹಳದಿ ಮಾರ್ಗ ಉದ್ಘಾಟನೆಗೆ ಸಿದ್ಧ; ಪ್ರಯಾಣ ಸಮಯ ಅರ್ಧಕ್ಕೆ ಇಳಿಕೆ</a></h3>
-              <p class="card-dek kn">ಆರ್.ವಿ. ರಸ್ತೆಯಿಂದ ಬೊಮ್ಮಸಂದ್ರದವರೆಗಿನ 19 ಕಿ.ಮೀ. ಮಾರ್ಗದಲ್ಲಿ ಚಾಲಕ ರಹಿತ ರೈಲುಗಳ ಸಂಚಾರ ಆರಂಭವಾಗಲಿದೆ.</p>
-              <div class="card-meta kn"><span class="time"><span class="material-symbols-outlined">schedule</span> 36 ನಿಮಿಷಗಳ ಹಿಂದೆ</span> • ಕನ್ನಡ ಪ್ಲಾನೆಟ್ ಡೆಸ್ಕ್</div>
-            </article>
-            <div class="feature-list">
-              <article class="row-card reveal">
-                <a href="article.html" class="thumb thumb-art ph-2" data-ico="water_drop"></a>
-                <div><span class="cat rajya kn">ಮಂಗಳೂರು</span>
-                  <h4 class="card-title kn"><a href="article.html">ಕರಾವಳಿಯಲ್ಲಿ ಭಾರೀ ಮಳೆ: ಮೀನುಗಾರರಿಗೆ ಎಚ್ಚರಿಕೆ</a></h4></div>
-              </article>
-              <article class="row-card reveal">
-                <a href="article.html" class="thumb thumb-art ph-5" data-ico="school"></a>
-                <div><span class="cat rajya kn">ಮೈಸೂರು</span>
-                  <h4 class="card-title kn"><a href="article.html">ಸರ್ಕಾರಿ ಶಾಲೆಗಳಿಗೆ ಉಚಿತ ಟ್ಯಾಬ್ಲೆಟ್ ವಿತರಣೆ ಆರಂಭ</a></h4></div>
-              </article>
-              <article class="row-card reveal">
-                <a href="article.html" class="thumb thumb-art ph-9" data-ico="gavel"></a>
-                <div><span class="cat rajya kn">ಕಲಬುರಗಿ</span>
-                  <h4 class="card-title kn"><a href="article.html">ಹೈಕೋರ್ಟ್ ಪೀಠ: ಹೊಸ ನ್ಯಾಯಮೂರ್ತಿಗಳ ನೇಮಕ</a></h4></div>
-              </article>
-              <article class="row-card reveal">
-                <a href="article.html" class="thumb thumb-art ph-4" data-ico="festival"></a>
-                <div><span class="cat rajya kn">ಹಾಸನ</span>
-                  <h4 class="card-title kn"><a href="article.html">ಜಾನಪದ ಜಾತ್ರೆಗೆ ಲಕ್ಷಾಂತರ ಭಕ್ತರ ದಂಡು</a></h4></div>
-              </article>
-            </div>
-          </div>
-        </div>
-
-        <!-- SIDEBAR -->
-        <aside>
-          <!-- trending tabs -->
-          <div class="aside-block" data-tabs>
-            <div class="aside-head kn"><span class="material-symbols-outlined">trending_up</span> ಹೆಚ್ಚು ಓದಿದ</div>
-            <div class="tabs kn">
-              <button class="tab-btn active" data-tab="pane-pop">ಜನಪ್ರಿಯ</button>
-              <button class="tab-btn" data-tab="pane-com">ಚರ್ಚೆ</button>
-            </div>
-            <div class="tab-pane active" id="pane-pop">
-              <article class="row-card reveal"><span class="rank">1</span><div><h4 class="card-title kn"><a href="article.html">ಚಿನ್ನದ ಬೆಲೆ ಸಾರ್ವಕಾಲಿಕ ಗರಿಷ್ಠ ಮಟ್ಟಕ್ಕೆ</a></h4><div class="card-meta kn">ವಾಣಿಜ್ಯ</div></div></article>
-              <article class="row-card reveal"><span class="rank">2</span><div><h4 class="card-title kn"><a href="article.html">ಹೊಸ ಶಿಕ್ಷಣ ನೀತಿ: ಪೋಷಕರ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರ</a></h4><div class="card-meta kn">ಶಿಕ್ಷಣ</div></div></article>
-              <article class="row-card reveal"><span class="rank">3</span><div><h4 class="card-title kn"><a href="article.html">ಕನ್ನಡ ಚಿತ್ರರಂಗದ ಹಿರಿಯ ನಟನಿಗೆ ಪ್ರಶಸ್ತಿ</a></h4><div class="card-meta kn">ಸಿನಿಮಾ</div></div></article>
-              <article class="row-card reveal"><span class="rank">4</span><div><h4 class="card-title kn"><a href="article.html">ಐಪಿಎಲ್ ಹರಾಜು: ಕನ್ನಡಿಗ ಆಟಗಾರರಿಗೆ ಬೇಡಿಕೆ</a></h4><div class="card-meta kn">ಕ್ರೀಡೆ</div></div></article>
-              <article class="row-card reveal"><span class="rank">5</span><div><h4 class="card-title kn"><a href="article.html">ಬೆಂಗಳೂರಿನಲ್ಲಿ ಹೊಸ ಟೆಕ್ ಪಾರ್ಕ್ ಉದ್ಘಾಟನೆ</a></h4><div class="card-meta kn">ತಂತ್ರಜ್ಞಾನ</div></div></article>
-            </div>
-            <div class="tab-pane" id="pane-com">
-              <article class="row-card reveal"><span class="rank">1</span><div><h4 class="card-title kn"><a href="article.html">ನಗರ ಸಂಚಾರ ದಟ್ಟಣೆ: ಪರಿಹಾರವೇನು?</a></h4><div class="card-meta kn">182 ಕಾಮೆಂಟ್</div></div></article>
-              <article class="row-card reveal"><span class="rank">2</span><div><h4 class="card-title kn"><a href="article.html">ಕನ್ನಡ ಭಾಷಾ ಕಲಿಕೆಗೆ ಹೊಸ ಆ್ಯಪ್</a></h4><div class="card-meta kn">143 ಕಾಮೆಂಟ್</div></div></article>
-              <article class="row-card reveal"><span class="rank">3</span><div><h4 class="card-title kn"><a href="article.html">ವಿದ್ಯುತ್ ದರ ಪರಿಷ್ಕರಣೆ: ಗ್ರಾಹಕರ ಆಕ್ಷೇಪ</a></h4><div class="card-meta kn">119 ಕಾಮೆಂಟ್</div></div></article>
-            </div>
-          </div>
-
-          <!-- weather -->
-          <div class="aside-block weather">
-            <div class="aside-head kn"><span class="material-symbols-outlined" style="color:#fff">partly_cloudy_day</span> ಬೆಂಗಳೂರು ಹವಾಮಾನ</div>
-            <div class="weather-now">
-              <span class="material-symbols-outlined" style="font-size:3rem;color:#ffd27a">partly_cloudy_day</span>
+    <section class="hero">
+      <article class="lead-card">
+        <a href="article.html" class="lead-media" style="--img: linear-gradient(135deg,#8a2d0e,#c9641f 55%,#e9b27a)">
+          <span class="badge badge-primary">Investigation</span>
+          <span class="badge badge-dark"><span class="material-symbols-outlined">timer</span> 8 min read</span>
+        </a>
+        <div class="lead-body">
+          <div class="kicker"><span class="kicker-strong">Public Purse</span> • Tenders &amp; Contracts</div>
+          <h1 class="lead-title"><a href="article.html">The price of the giant flags: replaced every month, a bigger bill with each new tender</a></h1>
+          <p class="lead-dek">Five hundred monumental flag installations were estimated to cost around ₹200 crore to install and maintain. We combed through three consecutive tenders to reveal why long-term estimates have soared even as unit costs were claimed to fall.</p>
+          <ul class="lead-points">
+            <li><span class="material-symbols-outlined">check_circle</span> Fabric degradation in severe AQI triggers mandatory 30-day swaps.</li>
+            <li><span class="material-symbols-outlined">check_circle</span> Maintenance bids show 42% deviation from baseline estimates.</li>
+          </ul>
+          <div class="byline-row">
+            <div class="byline">
+              <span class="avatar">SG</span>
               <div>
-                <div class="weather-temp">27°<span style="font-size:1rem">C</span></div>
-                <div class="weather-desc kn">ಭಾಗಶಃ ಮೋಡ ಕವಿದ ವಾತಾವರಣ</div>
+                <p class="author">Samarth Grover</p>
+                <p class="meta">Staff Reporter • Oct 26</p>
               </div>
             </div>
-            <div class="weather-row kn"><span>ಗರಿಷ್ಠ 29° · ಕನಿಷ್ಠ 19°</span><span>ಆರ್ದ್ರತೆ 64%</span></div>
+            <button class="icon-btn bookmark" aria-label="Bookmark">
+              <span class="material-symbols-outlined">bookmark</span>
+            </button>
           </div>
+        </div>
+      </article>
 
-          <!-- ad -->
-          <div class="aside-block" style="padding:0;border:0;background:none;box-shadow:none">
-            <div class="ad-slot" style="width:100%;height:250px;border-radius:var(--radius)">Advertisement · 300×250</div>
-          </div>
+      <!-- Hero rail -->
+      <div class="rail" id="heroRail"><!-- JS fills this --></div>
+    </section>
 
-          <!-- newsletter -->
-          <div class="aside-block newsletter">
-            <div class="aside-head kn"><span class="material-symbols-outlined" style="color:#fff">mail</span> ದಿನದ ಸುದ್ದಿ ಇಮೇಲ್‌ಗೆ</div>
-            <p class="kn">ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ಪ್ರಮುಖ ಸುದ್ದಿಗಳ ಸಾರಾಂಶ ನಿಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್‌ಗೆ.</p>
-            <form data-demo data-msg="ಚಂದಾದಾರಿಕೆ ಯಶಸ್ವಿ! ಧನ್ಯವಾದಗಳು." >
-              <input type="email" class="kn" placeholder="ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ" required />
-              <button class="btn btn-warm btn-block kn" type="submit">ಉಚಿತ ಚಂದಾದಾರರಾಗಿ</button>
-              <small data-note class="kn" style="display:none;color:#9fe6c0;font-size:.82rem"></small>
-            </form>
+    <!-- ============ SECTION HEADER ============ -->
+    <div class="section-head">
+      <div class="section-title">
+        <span class="section-bar"></span>
+        <h2>Latest Investigations</h2>
+      </div>
+      <a href="category.html" class="view-all">View all <span class="material-symbols-outlined">arrow_forward</span></a>
+    </div>
+
+    <!-- ============ STORY GRID + SIDEBAR ============ -->
+    <section class="content-grid">
+      <div class="story-grid" id="storyGrid"><!-- JS fills this --></div>
+
+      <!-- Campaign sidebar -->
+      <aside class="campaign">
+        <div class="campaign-watermark" aria-hidden="true">FREE</div>
+        <div class="campaign-top">
+          <span class="chip chip-light">Official Merch</span>
+          <span class="chip-text">100% reader supported</span>
+        </div>
+        <div class="campaign-hero">
+          <p class="campaign-eyebrow">Statement Collection</p>
+          <h3>Are you a <span class="hl">Free Thinker?</span></h3>
+          <p class="campaign-copy">Wear your support. Every purchase directly powers our ground reporters in the field.</p>
+        </div>
+        <div class="merch-grid">
+          <div class="merch">
+            <div class="merch-img" style="--img:linear-gradient(135deg,#f3f3f3,#e2e2e2)"><span>☕</span></div>
+            <p class="merch-name">Ceramic Mug</p>
+            <p class="merch-price">₹499</p>
           </div>
-        </aside>
+          <div class="merch">
+            <div class="merch-img" style="--img:linear-gradient(135deg,#ffe3df,#ffc4bd)"><span>👕</span></div>
+            <p class="merch-name">Graphic T-Shirt</p>
+            <p class="merch-price">₹899</p>
+          </div>
+        </div>
+        <a href="#" class="btn btn-dark btn-block">Explore Merch Store</a>
+        <p class="campaign-foot">Free delivery for annual subscribers</p>
+      </aside>
+    </section>
+
+    <!-- ============ SUPPORT BREAKOUT ============ -->
+    <section class="support" id="support">
+      <div class="support-left">
+        <span class="support-eyebrow"><span class="sq"></span> Our Charter</span>
+        <h2>Support <span class="hl">Independent</span> Media.</h2>
+        <blockquote>"When the public pays, the public is served. When the advertiser pays, the advertiser is served."</blockquote>
+      </div>
+      <div class="support-mid">
+        <p>The Clarion does not accept government advertisements or corporate subsidies. This guarantees our reporters the freedom to hold the powerful to account without interference.</p>
+        <div class="support-badges">
+          <span><span class="material-symbols-outlined">verified</span> 100% Ad-Free</span>
+          <span><span class="material-symbols-outlined">lock_open</span> Community Funded</span>
+          <span><span class="material-symbols-outlined">balance</span> Public Audited</span>
+        </div>
+      </div>
+      <div class="support-card" id="subscribe">
+        <div class="tier-head">
+          <span class="tier-name">Standard Pass</span>
+          <span class="tier-price">₹300<small>/mo</small></span>
+        </div>
+        <p class="tier-dek">Full access to subscriber podcasts, letters and ground dispatches.</p>
+        <a href="#" class="btn btn-solid btn-block">Subscribe Now</a>
+        <div class="tier-links">
+          <a href="#">Gift a subscription</a><span>•</span><a href="#">Fund a project</a>
+        </div>
       </div>
     </section>
 
-    <!-- ============ PLANET TV (video) ============ -->
-    <section class="wrap section">
-      <div class="tv-section reveal">
-        <div class="section-head">
-          <h2 class="section-title kn"><span class="material-symbols-outlined">smart_display</span> ಪ್ಲಾನೆಟ್ ಟಿವಿ</h2>
-          <a href="category.html" class="see-all kn" style="color:#ffd9b0">ಎಲ್ಲಾ ವಿಡಿಯೋ <span class="material-symbols-outlined">arrow_forward</span></a>
-        </div>
-        <div class="tv-feature">
-          <article class="tv-main">
-            <a href="article.html" class="thumb thumb-art ph-6" data-ico="live_tv">
-              <span class="play"><span class="material-symbols-outlined">play_arrow</span></span>
-              <span class="dur">12:40</span>
-              <span class="thumb-badge"><span class="badge-live"><span class="live-dot"></span> ಲೈವ್</span></span>
-            </a>
-            <h3 class="card-title card-lg kn" style="color:#fff;margin-top:.9rem"><a href="article.html" style="color:#fff">ವಿಶೇಷ ಚರ್ಚೆ: ರಾಜ್ಯ ಬಜೆಟ್ ಮತ್ತು ಜನಸಾಮಾನ್ಯರ ನಿರೀಕ್ಷೆಗಳು</a></h3>
-          </article>
-          <div class="tv-list">
-            <a href="article.html" class="tv-item"><span class="thumb thumb-art ph-3" data-ico="movie"><span class="dur">08:12</span></span><div><h4 class="kn">ಹೊಸ ಚಿತ್ರದ ಟ್ರೇಲರ್ ವಿಶ್ಲೇಷಣೆ</h4><div class="card-meta kn">2.1 ಲಕ್ಷ ವೀಕ್ಷಣೆ</div></div></a>
-            <a href="article.html" class="tv-item"><span class="thumb thumb-art ph-2" data-ico="agriculture"><span class="dur">05:30</span></span><div><h4 class="kn">ಕೃಷಿಯಲ್ಲಿ ಡ್ರೋನ್ ತಂತ್ರಜ್ಞಾನದ ಕ್ರಾಂತಿ</h4><div class="card-meta kn">89 ಸಾವಿರ ವೀಕ್ಷಣೆ</div></div></a>
-            <a href="article.html" class="tv-item"><span class="thumb thumb-art ph-4" data-ico="sports_cricket"><span class="dur">03:45</span></span><div><h4 class="kn">ಪಂದ್ಯದ ಪ್ರಮುಖ ಕ್ಷಣಗಳು</h4><div class="card-meta kn">3.4 ಲಕ್ಷ ವೀಕ್ಷಣೆ</div></div></a>
-            <a href="article.html" class="tv-item"><span class="thumb thumb-art ph-5" data-ico="travel_explore"><span class="dur">11:02</span></span><div><h4 class="kn">ಕರ್ನಾಟಕದ ಅಪರೂಪದ ಪ್ರವಾಸಿ ತಾಣಗಳು</h4><div class="card-meta kn">1.5 ಲಕ್ಷ ವೀಕ್ಷಣೆ</div></div></a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- ============ THREE-COLUMN DEEP DIVES ============ -->
+    <section class="columns" id="columns"><!-- JS fills three columns --></section>
 
-    <!-- ============ CINEMA + SPORTS ============ -->
-    <section class="wrap section" style="padding-top:0">
-      <div class="grid grid-2">
-        <div>
-          <div class="section-head">
-            <h2 class="section-title kn"><span class="material-symbols-outlined">theaters</span> ಸಿನಿಮಾ</h2>
-            <a href="category.html" class="see-all kn">ಎಲ್ಲವೂ <span class="material-symbols-outlined">arrow_forward</span></a>
-          </div>
-          <article class="card reveal" style="margin-bottom:1rem">
-            <a href="article.html" class="thumb thumb-art ph-3" data-ico="movie"></a>
-            <span class="cat sinima kn">ಸ್ಯಾಂಡಲ್‌ವುಡ್</span>
-            <h3 class="card-title card-md kn"><a href="article.html">ಬಹುನಿರೀಕ್ಷಿತ ಚಿತ್ರ ಬಿಡುಗಡೆಗೆ ದಿನಾಂಕ ಘೋಷಣೆ; ಅಭಿಮಾನಿಗಳಲ್ಲಿ ಕುತೂಹಲ</a></h3>
-          </article>
-          <article class="row-card reveal"><a href="article.html" class="thumb thumb-art ph-8" data-ico="star"></a><div><span class="cat sinima kn">ಓಟಿಟಿ</span><h4 class="card-title kn"><a href="article.html">ಹೊಸ ವೆಬ್ ಸೀರೀಸ್‌ಗೆ ಉತ್ತಮ ಪ್ರತಿಕ್ರಿಯೆ</a></h4></div></article>
-          <article class="row-card reveal"><a href="article.html" class="thumb thumb-art ph-6" data-ico="mic"></a><div><span class="cat sinima kn">ಸಂಗೀತ</span><h4 class="card-title kn"><a href="article.html">ಸಂಗೀತ ನಿರ್ದೇಶಕರ ಹೊಸ ಆಲ್ಬಂ ಬಿಡುಗಡೆ</a></h4></div></article>
-        </div>
-        <div>
-          <div class="section-head">
-            <h2 class="section-title kn"><span class="material-symbols-outlined">sports_soccer</span> ಕ್ರೀಡೆ</h2>
-            <a href="category.html" class="see-all kn">ಎಲ್ಲವೂ <span class="material-symbols-outlined">arrow_forward</span></a>
-          </div>
-          <article class="card reveal" style="margin-bottom:1rem">
-            <a href="article.html" class="thumb thumb-art ph-4" data-ico="sports_cricket"></a>
-            <span class="cat kreede kn">ಕ್ರಿಕೆಟ್</span>
-            <h3 class="card-title card-md kn"><a href="article.html">ಎರಡನೇ ಟೆಸ್ಟ್: ಶತಕ ಬಾರಿಸಿದ ಕನ್ನಡಿಗ ಬ್ಯಾಟ್ಸ್‌ಮನ್; ಭಾರತಕ್ಕೆ ಭದ್ರ ಮುನ್ನಡೆ</a></h3>
-          </article>
-          <article class="row-card reveal"><a href="article.html" class="thumb thumb-art ph-2" data-ico="sports_kabaddi"></a><div><span class="cat kreede kn">ಕಬಡ್ಡಿ</span><h4 class="card-title kn"><a href="article.html">ರಾಜ್ಯ ತಂಡ ಫೈನಲ್‌ಗೆ ಪ್ರವೇಶ</a></h4></div></article>
-          <article class="row-card reveal"><a href="article.html" class="thumb thumb-art ph-1" data-ico="emoji_events"></a><div><span class="cat kreede kn">ಬ್ಯಾಡ್ಮಿಂಟನ್</span><h4 class="card-title kn"><a href="article.html">ಯುವ ಆಟಗಾರ್ತಿಗೆ ಅಂತಾರಾಷ್ಟ್ರೀಯ ಪದಕ</a></h4></div></article>
+    <!-- ============ CROWDFUND BANNER ============ -->
+    <section class="sena">
+      <div class="sena-info">
+        <span class="sena-eyebrow"><span class="sq"></span> Crowdfunded Investigations</span>
+        <h3>Project #42: Tracking Corporate Defaulters &amp; Bank Write-Offs</h3>
+        <p>Our forensic finance team is auditing 12 state-level insolvency settlements. We need ₹4,50,000 to complete six months of corporate-filing investigations.</p>
+        <div class="meter">
+          <div class="meter-bar"><span style="width:74%"></span></div>
+          <div class="meter-labels"><span>₹3,33,000 raised</span><span class="strong">74% of target</span></div>
         </div>
       </div>
-    </section>
-
-    <!-- ============ OPINION ============ -->
-    <section class="wrap section" style="padding-top:0">
-      <div class="section-head">
-        <h2 class="section-title kn"><span class="material-symbols-outlined">forum</span> ಅಭಿಪ್ರಾಯ ಮತ್ತು ಅಂಕಣ</h2>
-        <a href="category.html" class="see-all kn">ಎಲ್ಲವೂ <span class="material-symbols-outlined">arrow_forward</span></a>
-      </div>
-      <div class="grid grid-3">
-        <article class="opinion-card reveal">
-          <span class="quote-ico">“</span>
-          <h4 class="card-title kn"><a href="article.html">ಕನ್ನಡ ಮಾಧ್ಯಮ ಶಿಕ್ಷಣ: ಸವಾಲುಗಳು ಮತ್ತು ಅವಕಾಶಗಳು</a></h4>
-          <p class="card-dek kn">ಭಾಷೆ ಕೇವಲ ಸಂವಹನದ ಸಾಧನವಲ್ಲ, ಅದು ಸಂಸ್ಕೃತಿಯ ಬೇರು. ಮಾತೃಭಾಷೆಯ ಶಿಕ್ಷಣದ ಮಹತ್ವದ ಕುರಿತ ವಿಶ್ಲೇಷಣೆ.</p>
-          <div class="author"><span class="avatar">ರಾ</span><div><div class="name kn">ಡಾ. ರಾಘವೇಂದ್ರ</div><div class="role kn">ಶಿಕ್ಷಣ ತಜ್ಞ</div></div></div>
-        </article>
-        <article class="opinion-card reveal">
-          <span class="quote-ico">“</span>
-          <h4 class="card-title kn"><a href="article.html">ಡಿಜಿಟಲ್ ಯುಗದಲ್ಲಿ ಕನ್ನಡ ಪತ್ರಿಕೋದ್ಯಮ</a></h4>
-          <p class="card-dek kn">ಎಐ ಮತ್ತು ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮಗಳ ಕಾಲದಲ್ಲಿ ಪ್ರಾದೇಶಿಕ ಭಾಷಾ ಮಾಧ್ಯಮಗಳ ಪಾತ್ರ ಹೇಗೆ ಬದಲಾಗುತ್ತಿದೆ?</p>
-          <div class="author"><span class="avatar">ಸು</span><div><div class="name kn">ಸುಮಾ ಕೆ.</div><div class="role kn">ಹಿರಿಯ ಪತ್ರಕರ್ತೆ</div></div></div>
-        </article>
-        <article class="opinion-card reveal">
-          <span class="quote-ico">“</span>
-          <h4 class="card-title kn"><a href="article.html">ನಗರೀಕರಣ ಮತ್ತು ಕೆರೆಗಳ ಸಂರಕ್ಷಣೆ</a></h4>
-          <p class="card-dek kn">ಬೆಂಗಳೂರಿನ ಜಲಮೂಲಗಳ ಉಳಿವಿಗೆ ನಾಗರಿಕ ಭಾಗವಹಿಸುವಿಕೆ ಏಕೆ ಅನಿವಾರ್ಯ ಎಂಬ ಕುರಿತ ಚಿಂತನೆ.</p>
-          <div class="author"><span class="avatar">ಮ</span><div><div class="name kn">ಮಹೇಶ್ ಗೌಡ</div><div class="role kn">ಪರಿಸರ ಕಾರ್ಯಕರ್ತ</div></div></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============ PHOTO GALLERY ============ -->
-    <section class="wrap section" style="padding-top:0">
-      <div class="section-head">
-        <h2 class="section-title kn"><span class="material-symbols-outlined">photo_library</span> ಫೋಟೋ ಗ್ಯಾಲರಿ</h2>
-        <a href="category.html" class="see-all kn">ಎಲ್ಲಾ ಫೋಟೋ <span class="material-symbols-outlined">arrow_forward</span></a>
-      </div>
-      <div class="photo-strip">
-        <a href="article.html"><span class="thumb thumb-art ph-1" data-ico="festival"></span><span class="kn">ಮೈಸೂರು ದಸರಾ ವೈಭವ</span></a>
-        <a href="article.html"><span class="thumb thumb-art ph-2" data-ico="landscape"></span><span class="kn">ಪಶ್ಚಿಮ ಘಟ್ಟದ ಸೊಬಗು</span></a>
-        <a href="article.html"><span class="thumb thumb-art ph-6" data-ico="temple_hindu"></span><span class="kn">ಹಂಪಿ ಪಾರಂಪರಿಕ ತಾಣ</span></a>
-        <a href="article.html"><span class="thumb thumb-art ph-4" data-ico="stadium"></span><span class="kn">ಕ್ರೀಡಾಂಗಣದ ಸಂಭ್ರಮ</span></a>
-        <a href="article.html"><span class="thumb thumb-art ph-3" data-ico="celebration"></span><span class="kn">ಚಿತ್ರೋತ್ಸವ ಕ್ಷಣಗಳು</span></a>
-      </div>
-    </section>
-
-    <!-- ============ APP CTA ============ -->
-    <section class="wrap section" style="padding-top:0">
-      <div class="tv-section reveal" style="text-align:center">
-        <h2 class="section-title kn" style="color:#fff;display:inline-flex;justify-content:center;padding-left:0;margin-bottom:.6rem">ಕನ್ನಡ ಪ್ಲಾನೆಟ್ ಆ್ಯಪ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</h2>
-        <p class="kn" style="color:#cfe0f7;max-width:52ch;margin:.4rem auto 1.2rem">ಎಲ್ಲಿದ್ದರೂ ತಾಜಾ ಸುದ್ದಿ, ಲೈವ್ ಟಿವಿ ಮತ್ತು ವಿಡಿಯೋ — ಒಂದೇ ಆ್ಯಪ್‌ನಲ್ಲಿ. ಉಚಿತ ಡೌನ್‌ಲೋಡ್.</p>
-        <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap">
-          <a href="#" class="app-badge"><span class="material-symbols-outlined">android</span><span><small>GET IT ON</small><b>Google Play</b></span></a>
-          <a href="#" class="app-badge"><span class="material-symbols-outlined">apple</span><span><small>Download on the</small><b>App Store</b></span></a>
-        </div>
+      <div class="sena-actions">
+        <button class="btn btn-solid">Contribute</button>
+        <button class="btn btn-outline-dark">View Past Audits</button>
       </div>
     </section>
   </main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="site-footer">
-    <div class="wrap footer-top">
+    <div class="wrap footer-grid">
       <div class="footer-brand">
-        <span class="brand">
-          <span class="brand-logo-wrap"><img src="images/logo.webp" alt="ಕನ್ನಡ ಪ್ಲಾನೆಟ್ · KannadaPlanet.com" class="brand-logo" width="327" height="50" /></span>
-          
-        </span>
-        <p class="kn">ಕನ್ನಡಿಗರ ಸುದ್ದಿ ಜಗತ್ತು. ಕರ್ನಾಟಕ, ದೇಶ ಮತ್ತು ವಿಶ್ವದ ತಾಜಾ ಸುದ್ದಿ, ವಿಶ್ಲೇಷಣೆ ಹಾಗೂ ವಿಡಿಯೋ — ಕನ್ನಡದಲ್ಲಿ, ವಿಶ್ವಾಸಾರ್ಹವಾಗಿ.</p>
-        <div class="footer-socials">
-          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 10h3l.5-3H13V5.5c0-.9.3-1.5 1.6-1.5H17V1.3C16.6 1.2 15.5 1 14.3 1 11.7 1 10 2.6 10 5.3V7H7v3h3v9h3v-9z"/></svg></a>
-          <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.5 3h3l-6.6 7.5L22 21h-6l-4.3-5.6L6.7 21H3.6l7-8L2.4 3h6.1l3.9 5.1L17.5 3zm-1 16h1.7L7.6 4.8H5.8L16.5 19z"/></svg></a>
-          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 12s0-3-.4-4.4a2.6 2.6 0 0 0-1.8-1.8C19.3 5.4 12 5.4 12 5.4s-7.3 0-8.8.4A2.6 2.6 0 0 0 1.4 7.6C1 9 1 12 1 12s0 3 .4 4.4a2.6 2.6 0 0 0 1.8 1.8c1.5.4 8.8.4 8.8.4s7.3 0 8.8-.4a2.6 2.6 0 0 0 1.8-1.8C23 15 23 12 23 12zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
-          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5s0-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3a2.8 2.8 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.7 2.7 4.2 3.7 1.5.6 2 .6 2.8.5.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.1-.4-.2z"/></svg></a>
+        <div class="brand"><span class="brand-logo-wrap"><img src="images/logo.webp" alt="ಕನ್ನಡ ಪ್ಲಾನೆಟ್ · KannadaPlanet.com" class="brand-logo" width="300" height="46" /></span></div>
+        <p>When the public pays, the public is served. Independent media empowers democracy with fearless, verified reporting.</p>
+        <div class="footer-cta">
+          <a href="#subscribe" class="btn btn-solid">Become a Subscriber</a>
+          <a href="#" class="btn btn-outline">Support a Project</a>
         </div>
       </div>
-      <div class="footer-col kn">
-        <h4>ವಿಭಾಗಗಳು</h4>
-        <a href="category.html">ಕರ್ನಾಟಕ</a><a href="category.html">ದೇಶ</a><a href="category.html">ವಿಶ್ವ</a>
-        <a href="category.html">ಸಿನಿಮಾ</a><a href="category.html">ಕ್ರೀಡೆ</a><a href="category.html">ವಾಣಿಜ್ಯ</a>
+      <div class="footer-col">
+        <h4>Desks &amp; Formats</h4>
+        <ul>
+          <li><a href="#">Investigative Series</a></li>
+          <li><a href="#">Ground Reports</a></li>
+          <li><a href="#">Podcasts</a></li>
+          <li><a href="#">Video</a></li>
+          <li><a href="#">Community Projects</a></li>
+          <li><a href="#">Subscriber Exclusives</a></li>
+        </ul>
       </div>
-      <div class="footer-col kn">
-        <h4>ಹೆಚ್ಚು</h4>
-        <a href="category.html">ತಂತ್ರಜ್ಞಾನ</a><a href="category.html">ಜೀವನಶೈಲಿ</a><a href="category.html">ವಿಡಿಯೋ</a>
-        <a href="category.html">ಫೋಟೋ</a><a href="#">ಇ-ಪೇಪರ್</a><a href="#">ಪಾಡ್‌ಕಾಸ್ಟ್</a>
-      </div>
-      <div class="footer-col kn">
-        <h4>ಕಂಪನಿ</h4>
-        <a href="#">ನಮ್ಮ ಬಗ್ಗೆ</a><a href="#">ಸಂಪರ್ಕ</a><a href="#">ಜಾಹೀರಾತು</a>
-        <a href="#">ವೃತ್ತಿ ಅವಕಾಶ</a><a href="#">ಖಾಸಗಿ ನೀತಿ</a><a href="#">ನಿಯಮಗಳು</a>
+      <div class="footer-col newsletter">
+        <h4>The Dispatch Newsletter</h4>
+        <p>Uncensored, ad-free journalism in your inbox every morning.</p>
+        <form class="news-form" id="newsForm">
+          <input type="email" placeholder="Enter your email" required aria-label="Email" />
+          <button type="submit" class="btn btn-solid">Subscribe</button>
+        </form>
+        <p class="news-msg" id="newsMsg" role="status"></p>
+        <div class="apps">
+          <span class="apps-label">Download App</span>
+          <div>
+            <button class="app-btn"><span class="material-symbols-outlined">phone_iphone</span> iOS</button>
+            <button class="app-btn"><span class="material-symbols-outlined">android</span> Android</button>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="wrap footer-bottom">
-      <span class="kn">© 2026 ಕನ್ನಡ ಪ್ಲಾನೆಟ್ · KannadaPlanet.com — ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ.</span>
-      <nav class="kn"><a href="#">ಖಾಸಗಿ ನೀತಿ</a><a href="#">ನಿಯಮಗಳು</a><a href="#">ಕುಕೀ ನೀತಿ</a><a href="#">ಸೈಟ್‌ಮ್ಯಾಪ್</a></nav>
+    <div class="wrap footer-base">
+      <span>© <span id="year"></span> The Clarion Media. All rights reserved. Completely ad-free.</span>
+      <div class="footer-legal">
+        <a href="#">Ownership</a><span>•</span><a href="#">Grievances</a><span>•</span><a href="#">Ethics</a><span>•</span><a href="#">Privacy</a><span>•</span><a href="#">Terms</a>
+      </div>
     </div>
   </footer>
 
-  <!-- back to top -->
-  <button class="to-top" id="toTop" aria-label="ಮೇಲಕ್ಕೆ"><span class="material-symbols-outlined">arrow_upward</span></button>
-
-  <!-- ============ MOBILE DRAWER ============ -->
-  <div class="drawer" id="drawer">
-    <div class="drawer-scrim"></div>
-    <div class="drawer-panel">
-      <div class="drawer-head">
-        <span class="brand">
-          <span class="brand-logo-wrap"><img src="images/logo.webp" alt="ಕನ್ನಡ ಪ್ಲಾನೆಟ್ · KannadaPlanet.com" class="brand-logo" width="327" height="50" /></span>
-          
-        </span>
-        <button class="icon-btn" data-close-drawer aria-label="ಮುಚ್ಚಿ"><span class="material-symbols-outlined">close</span></button>
-      </div>
-      <nav class="drawer-nav kn">
-        <a href="index.html">ಮುಖಪುಟ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html">ಕರ್ನಾಟಕ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html">ದೇಶ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html">ವಿಶ್ವ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html">ಸಿನಿಮಾ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html">ಕ್ರೀಡೆ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html">ವಾಣಿಜ್ಯ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html">ತಂತ್ರಜ್ಞಾನ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html">ಜೀವನಶೈಲಿ <span class="material-symbols-outlined">chevron_right</span></a>
-        <a href="category.html" class="nav-live" style="color:var(--red)">ವಿಡಿಯೋ <span class="live-dot"></span></a>
-      </nav>
-      <div class="drawer-foot">
-        <a href="#" class="btn btn-warm btn-block kn"><span class="material-symbols-outlined">bolt</span> ಲೈವ್ ಟಿವಿ</a>
-      </div>
-    </div>
-  </div>
+  <button class="to-top" id="toTop" aria-label="Back to top">
+    <span class="material-symbols-outlined">arrow_upward</span>
+  </button>
 
   <script src="js/script.js"></script>
 </body>

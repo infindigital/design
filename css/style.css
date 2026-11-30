@@ -151,6 +151,19 @@ button { font-family: inherit; cursor: pointer; border: 0; background: none; col
 .brand-tag { font-family: var(--f-body); font-size: .62rem; font-weight: 600; letter-spacing: .16em;
   text-transform: uppercase; color: var(--text-mute); margin-top: .22rem; }
 
+/* real logo image (provided brand lockup, used as-is) */
+.brand-logo-wrap { display: inline-flex; align-items: center; transition: background .18s; }
+.brand-logo { height: 46px; width: auto; display: block; }
+/* the wordmark is navy — give it a white backing only where it sits on a dark surface */
+:root[data-theme="dark"] .masthead .brand-logo-wrap,
+:root[data-theme="dark"] .drawer-head .brand-logo-wrap {
+  background: #fff; border-radius: 10px; padding: 5px 11px;
+}
+.footer-brand .brand-logo-wrap { background: #fff; border-radius: 12px; padding: 8px 14px; box-shadow: var(--shadow-sm); }
+.footer-brand .brand-logo { height: 42px; }
+.drawer-head .brand-logo { height: 38px; }
+@media (max-width: 560px) { .brand-logo { height: 38px; } }
+
 /* ============================================================
    HEADER
    ============================================================ */

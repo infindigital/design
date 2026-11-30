@@ -32,8 +32,8 @@
   --maxw: 1360px;
   --gutter: 1.5rem;
 
-  --f-display: "Newsreader", Georgia, serif;
-  --f-body: "Manrope", system-ui, sans-serif;
+  --f-display: "Noto Serif Kannada", "Newsreader", Georgia, serif;
+  --f-body: "Noto Sans Kannada", "Manrope", system-ui, sans-serif;
 }
 
 :root[data-theme="dark"] {

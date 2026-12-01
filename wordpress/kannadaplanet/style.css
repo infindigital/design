@@ -1,0 +1,67 @@
+/*
+Theme Name: KannadaPlanet
+Theme URI: https://kannadaplanet.com/
+Author: KannadaPlanet
+Description: Editorial news theme for KannadaPlanet.com — Kannada typography (Noto Serif / Sans Kannada), light and dark mode, hero + rail homepage, story grids, desk columns, reader-support blocks and a long-form article layout.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: kannadaplanet
+Tags: news, blog, two-columns, right-sidebar, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready
+*/
+
+/* Main styles live in assets/css/main.css. WordPress-specific additions: */
+
+.screen-reader-text { border: 0; clip: rect(1px, 1px, 1px, 1px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0; position: absolute !important; width: 1px; word-wrap: normal !important; }
+.screen-reader-text:focus { background: var(--surface); clip: auto !important; clip-path: none; color: var(--text); display: block; height: auto; left: 8px; padding: 12px 20px; top: 8px; width: auto; z-index: 100000; }
+
+.brand .custom-logo-link { display: inline-flex; }
+.brand .custom-logo { height: 46px; width: auto; }
+
+.main-nav ul, .footer-col ul.menu { list-style: none; margin: 0; padding: 0; }
+.main-nav ul { display: contents; }
+.main-nav li { display: contents; }
+.main-nav .sub-menu { display: none; }
+
+/* Block editor content inside .prose */
+.prose img { max-width: 100%; height: auto; border-radius: var(--radius-lg); }
+.prose .wp-block-image figcaption, .prose .wp-caption-text { font-size: .74rem; color: var(--text-mute); margin-top: .4rem; }
+.prose .alignleft { float: left; margin: .3rem 1.4rem 1rem 0; }
+.prose .alignright { float: right; margin: .3rem 0 1rem 1.4rem; }
+.prose .aligncenter { margin-left: auto; margin-right: auto; display: block; }
+.prose .wp-block-pullquote { border-top: 3px solid var(--primary); border-bottom: 3px solid var(--primary); padding: 1.5rem 0; text-align: center; }
+.prose table { width: 100%; border-collapse: collapse; margin: 0 0 1.4rem; font-size: .95rem; }
+.prose th, .prose td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; }
+.prose::after { content: ""; display: table; clear: both; }
+.sticky, .bypostauthor, .gallery-caption { }
+
+/* Pagination */
+.kp-pagination { margin: 2rem 0 1rem; }
+.kp-pagination .nav-links { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
+.kp-pagination .page-numbers { display: inline-flex; align-items: center; justify-content: center; min-width: 2.4rem; height: 2.4rem; padding: 0 .7rem;
+  border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); font-weight: 600; font-size: .85rem; }
+.kp-pagination .page-numbers.current, .kp-pagination a.page-numbers:hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+/* Comments */
+.kp-comments { margin: 3rem 0 0; }
+.kp-comments h2, .kp-comments h3 { font-family: var(--f-display); }
+.kp-comments ol { list-style: none; padding: 0; margin: 0 0 2rem; }
+.kp-comments .children { padding-left: 1.5rem; list-style: none; }
+.kp-comments .comment-body { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+.kp-comments .comment-meta { font-size: .8rem; color: var(--text-mute); }
+.kp-comments .avatar { width: 36px; height: 36px; border-radius: 50%; vertical-align: middle; margin-right: .5rem; }
+.kp-comments textarea, .kp-comments input[type="text"], .kp-comments input[type="email"], .kp-comments input[type="url"] {
+  width: 100%; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; }
+.kp-comments .form-submit input { background: var(--primary); color: var(--on-primary); border: 0; padding: .7rem 1.3rem; border-radius: var(--radius); font-weight: 700; cursor: pointer; }
+
+/* Widgets in sidebar */
+.sidebar-block ul { list-style: none; padding: 0; margin: 0; }
+.sidebar-block li { padding: .45rem 0; border-bottom: 1px solid var(--line-soft); }
+
+/* Empty-state & page */
+.kp-empty { padding: 3rem 0; color: var(--text-mute); text-align: center; }
+.kp-page { max-width: 760px; margin: 2rem auto 3rem; }
+.main-nav .current-menu-item > a, .main-nav .current_page_item > a, .main-nav .current-menu-parent > a { background: var(--primary-container); color: #fff; font-weight: 700; }

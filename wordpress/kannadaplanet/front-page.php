@@ -136,6 +136,38 @@ if ( ! $kp_lead_q->have_posts() ) {
 	<?php endif; ?>
 
 	<?php
+	/* ---------- 5 main category blocks ---------- */
+	foreach ( kp_main_categories() as $kp_mc ) :
+		$kp_mq = new WP_Query(
+			array(
+				'posts_per_page'      => 5,
+				'cat'                 => $kp_mc->term_id,
+				'post__not_in'        => $kp_used,
+				'ignore_sticky_posts' => true,
+			)
+		);
+		if ( ! $kp_mq->have_posts() ) {
+			continue;
+		}
+		?>
+		<section class="kp-cat-block" id="cat-<?php echo esc_attr( $kp_mc->slug ); ?>">
+			<?php get_template_part( 'template-parts/section-head', null, array( 'title' => $kp_mc->name, 'url' => get_category_link( $kp_mc ) ) ); ?>
+			<div class="kp-cat-row">
+				<?php
+				$kp_i = 0;
+				while ( $kp_mq->have_posts() ) :
+					$kp_mq->the_post();
+					$kp_used[] = get_the_ID();
+					get_template_part( 'template-parts/card-story', null, array( 'primary' => 0 === $kp_i, 'lead' => 0 === $kp_i ) );
+					$kp_i++;
+				endwhile;
+				wp_reset_postdata();
+				?>
+			</div>
+		</section>
+	<?php endforeach; ?>
+
+	<?php
 	if ( kp_opt( 'kp_show_support' ) ) {
 		get_template_part( 'template-parts/support' );
 	}

@@ -136,36 +136,55 @@ if ( ! $kp_lead_q->have_posts() ) {
 	<?php endif; ?>
 
 	<?php
-	/* ---------- 5 main category blocks ---------- */
-	foreach ( kp_main_categories() as $kp_mc ) :
-		$kp_mq = new WP_Query(
-			array(
-				'posts_per_page'      => 5,
-				'cat'                 => $kp_mc->term_id,
-				'post__not_in'        => $kp_used,
-				'ignore_sticky_posts' => true,
-			)
-		);
-		if ( ! $kp_mq->have_posts() ) {
-			continue;
-		}
+	/* ---------- 5 main category columns ---------- */
+	$kp_main = kp_main_categories();
+	if ( $kp_main ) :
 		?>
-		<section class="kp-cat-block" id="cat-<?php echo esc_attr( $kp_mc->slug ); ?>">
-			<?php get_template_part( 'template-parts/section-head', null, array( 'title' => $kp_mc->name, 'url' => get_category_link( $kp_mc ) ) ); ?>
-			<div class="kp-cat-row">
-				<?php
-				$kp_i = 0;
-				while ( $kp_mq->have_posts() ) :
-					$kp_mq->the_post();
-					$kp_used[] = get_the_ID();
-					get_template_part( 'template-parts/card-story', null, array( 'primary' => 0 === $kp_i, 'lead' => 0 === $kp_i ) );
-					$kp_i++;
-				endwhile;
-				wp_reset_postdata();
+		<section class="kp-cat-cols">
+			<?php
+			foreach ( $kp_main as $kp_mc ) :
+				$kp_mq = new WP_Query(
+					array(
+						'posts_per_page'      => 7,
+						'cat'                 => $kp_mc->term_id,
+						'post__not_in'        => $kp_used,
+						'ignore_sticky_posts' => true,
+						'no_found_rows'       => true,
+					)
+				);
+				if ( ! $kp_mq->have_posts() ) {
+					continue;
+				}
 				?>
-			</div>
+				<div class="kp-cat-col reveal" id="cat-<?php echo esc_attr( $kp_mc->slug ); ?>">
+					<h2 class="kp-cat-col-title"><a href="<?php echo esc_url( get_category_link( $kp_mc ) ); ?>"><?php echo esc_html( $kp_mc->name ); ?></a></h2>
+					<div class="kp-cat-col-card">
+						<?php
+						$kp_mq->the_post();
+						$kp_used[] = get_the_ID();
+						?>
+						<a href="<?php the_permalink(); ?>" class="kp-cat-col-feature">
+							<span class="kp-cat-col-img" style="<?php echo esc_attr( kp_img_style( 'kp-card' ) ); ?>"></span>
+							<span class="kp-cat-col-body">
+								<span class="kp-cat-col-headline"><?php the_title(); ?></span>
+								<span class="kp-cat-col-meta"><span><?php the_author(); ?></span><span><?php echo esc_html( get_the_date() ); ?></span></span>
+							</span>
+						</a>
+						<ul class="kp-cat-col-list">
+							<?php
+							while ( $kp_mq->have_posts() ) :
+								$kp_mq->the_post();
+								$kp_used[] = get_the_ID();
+								?>
+								<li><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></li>
+							<?php endwhile; ?>
+						</ul>
+						<?php wp_reset_postdata(); ?>
+					</div>
+				</div>
+			<?php endforeach; ?>
 		</section>
-	<?php endforeach; ?>
+	<?php endif; ?>
 
 	<?php
 	if ( kp_opt( 'kp_show_support' ) ) {

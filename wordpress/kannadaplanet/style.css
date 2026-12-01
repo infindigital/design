@@ -3,7 +3,7 @@ Theme Name: KannadaPlanet
 Theme URI: https://kannadaplanet.com/
 Author: KannadaPlanet
 Description: Editorial news theme for KannadaPlanet.com — Kannada typography (Noto Serif / Sans Kannada), light and dark mode, hero + rail homepage, story grids, desk columns, reader-support blocks and a long-form article layout.
-Version: 1.2.0
+Version: 1.3.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -66,19 +66,24 @@ Tags: news, blog, two-columns, right-sidebar, custom-logo, custom-menu, featured
 .kp-page { max-width: 760px; margin: 2rem auto 3rem; }
 .main-nav .current-menu-item > a, .main-nav .current_page_item > a, .main-nav .current-menu-parent > a { background: var(--primary-container); color: #fff; font-weight: 700; }
 
-/* Homepage: 5 main category blocks */
-.kp-cat-block { margin: 2.5rem 0; }
-.kp-cat-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--gutter); }
-.kp-cat-row .story-lead { grid-row: span 2; }
-.kp-cat-row .story-lead .story-media { aspect-ratio: auto; min-height: 320px; flex: 1 1 auto; }
-.kp-cat-row .story-lead .story-body { flex: 0 0 auto; }
-.kp-cat-row .story-lead .story-title { font-family: var(--f-display); font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
-.kp-cat-row .story:not(.story-lead) .story-dek { display: none; }
-@media (max-width: 1024px) {
-  .kp-cat-row { grid-template-columns: 1fr 1fr; }
-  .kp-cat-row .story-lead { grid-column: 1 / -1; grid-row: auto; }
-  .kp-cat-row .story-lead .story-media { min-height: 240px; }
-}
-@media (max-width: 640px) {
-  .kp-cat-row { grid-template-columns: 1fr; }
-}
+/* Homepage: 5 main category columns */
+.kp-cat-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 2rem; margin: 3rem 0; }
+.kp-cat-col { display: flex; flex-direction: column; min-width: 0; }
+.kp-cat-col-title { font-family: var(--f-body); font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 700; line-height: 1.25; margin: 0 0 1.6rem; position: relative; padding-bottom: 1rem; }
+.kp-cat-col-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 44px; height: 4px; background: var(--accent); }
+.kp-cat-col-title a { color: var(--text); }
+.kp-cat-col-title a:hover { color: var(--primary); }
+.kp-cat-col-card { flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.kp-cat-col-feature { display: block; color: var(--text); }
+.kp-cat-col-img { display: block; aspect-ratio: 16 / 9; background-image: var(--img); background-size: cover; background-position: center; }
+.kp-cat-col-body { display: block; padding: 1.3rem 1.4rem .4rem; }
+.kp-cat-col-headline { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-family: var(--f-display); font-weight: 700; font-size: 1.2rem; line-height: 1.5; }
+.kp-cat-col-feature:hover .kp-cat-col-headline { color: var(--primary); }
+.kp-cat-col-meta { display: flex; justify-content: space-between; gap: 1rem; margin-top: .9rem; font-size: .85rem; font-weight: 600; color: var(--text-mute); }
+.kp-cat-col-list { list-style: none; margin: 0; padding: 0 1.4rem .6rem; }
+.kp-cat-col-list li { border-top: 1px solid var(--line); padding: 1.1rem 0; }
+.kp-cat-col-list li:first-child { margin-top: 1rem; }
+.kp-cat-col-list a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-family: var(--f-display); font-weight: 600; font-size: 1.08rem; line-height: 1.5; color: var(--text); }
+.kp-cat-col-list a:hover { color: var(--primary); }
+@media (max-width: 1024px) { .kp-cat-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .kp-cat-cols { grid-template-columns: 1fr; gap: 2.5rem; } }

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KP_VERSION', '1.2.0' );
+define( 'KP_VERSION', '1.3.0' );
 
 /* ------------------------------------------------------------
  * Setup
@@ -217,7 +217,7 @@ function kp_customize( $wp_customize ) {
 	/* Five main category blocks. */
 	$main_choices    = $cat_choices;
 	$main_choices[0] = __( '— Not shown —', 'kannadaplanet' );
-	$wp_customize->get_section( 'kp_main_cats' )->description = __( 'Pick up to five categories. Each one gets its own block on the homepage (category name, View all link and its latest 5 stories), shown in this order. Leave a slot as "Not shown" to hide it.', 'kannadaplanet' );
+	$wp_customize->get_section( 'kp_main_cats' )->description = __( 'Pick up to five categories. Each one gets its own block on the homepage (category name with its latest story and 6 more headlines, side by side in columns), shown in this order. Leave a slot as "Not shown" to hide it.', 'kannadaplanet' );
 	for ( $n = 1; $n <= 5; $n++ ) {
 		$wp_customize->add_setting( 'kp_main_cat_' . $n, array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
 		$wp_customize->add_control(

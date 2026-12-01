@@ -10,16 +10,20 @@ get_header();
 $kp_used = array();
 
 /* Lead: newest sticky post, else newest post. */
-$kp_sticky = get_option( 'sticky_posts' );
-$kp_lead_q = new WP_Query(
+$kp_lead_cat = kp_section_cat( 'kp_cat_lead' );
+$kp_rail_cat = kp_section_cat( 'kp_cat_rail' );
+$kp_grid_cat = kp_section_cat( 'kp_cat_grid' );
+$kp_sticky   = get_option( 'sticky_posts' );
+$kp_lead_q   = new WP_Query(
 	array(
 		'posts_per_page'      => 1,
 		'post__in'            => $kp_sticky ? $kp_sticky : array( 0 ),
+		'cat'                 => $kp_lead_cat,
 		'ignore_sticky_posts' => true,
 	)
 );
 if ( ! $kp_lead_q->have_posts() ) {
-	$kp_lead_q = new WP_Query( array( 'posts_per_page' => 1, 'ignore_sticky_posts' => true ) );
+	$kp_lead_q = new WP_Query( array( 'posts_per_page' => 1, 'cat' => $kp_lead_cat, 'ignore_sticky_posts' => true ) );
 }
 ?>
 <main class="wrap" id="kp-main">
@@ -62,7 +66,7 @@ if ( ! $kp_lead_q->have_posts() ) {
 
 			<div class="rail" id="heroRail">
 				<?php
-				$kp_rail = new WP_Query( array( 'posts_per_page' => 3, 'post__not_in' => $kp_used, 'ignore_sticky_posts' => true ) );
+				$kp_rail = new WP_Query( array( 'posts_per_page' => 3, 'post__not_in' => $kp_used, 'cat' => $kp_rail_cat, 'ignore_sticky_posts' => true ) );
 				while ( $kp_rail->have_posts() ) :
 					$kp_rail->the_post();
 					$kp_used[] = get_the_ID();
@@ -74,14 +78,20 @@ if ( ! $kp_lead_q->have_posts() ) {
 		</section>
 
 		<?php
-		$kp_blog_url = get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : '';
-		get_template_part( 'template-parts/section-head', null, array( 'title' => __( 'Latest Stories', 'kannadaplanet' ), 'url' => $kp_blog_url ) );
+		if ( $kp_grid_cat ) {
+			$kp_grid_title = get_cat_name( $kp_grid_cat );
+			$kp_grid_url   = get_category_link( $kp_grid_cat );
+		} else {
+			$kp_grid_title = __( 'Latest Stories', 'kannadaplanet' );
+			$kp_grid_url   = get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : '';
+		}
+		get_template_part( 'template-parts/section-head', null, array( 'title' => $kp_grid_title, 'url' => $kp_grid_url ) );
 		?>
 
 		<section class="content-grid">
 			<div class="story-grid" id="storyGrid">
 				<?php
-				$kp_grid = new WP_Query( array( 'posts_per_page' => 4, 'post__not_in' => $kp_used, 'ignore_sticky_posts' => true ) );
+				$kp_grid = new WP_Query( array( 'posts_per_page' => 4, 'post__not_in' => $kp_used, 'cat' => $kp_grid_cat, 'ignore_sticky_posts' => true ) );
 				$kp_i    = 0;
 				while ( $kp_grid->have_posts() ) :
 					$kp_grid->the_post();

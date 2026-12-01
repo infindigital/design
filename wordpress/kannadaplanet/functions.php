@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KP_VERSION', '1.0.0' );
+define( 'KP_VERSION', '1.1.0' );
 
 /* ------------------------------------------------------------
  * Setup
@@ -136,7 +136,12 @@ function kp_defaults() {
 		'kp_crowd_raised'     => '₹3,33,000',
 		'kp_crowd_percent'    => 74,
 		'kp_crowd_url'        => '#',
-		'kp_columns_cats'     => '',
+		'kp_cat_lead'         => 0,
+		'kp_cat_rail'         => 0,
+		'kp_cat_grid'         => 0,
+		'kp_cat_col1'         => 0,
+		'kp_cat_col2'         => 0,
+		'kp_cat_col3'         => 0,
 		'kp_newsletter_url'   => '',
 		'kp_footer_about'     => __( 'When the public pays, the public is served. Independent media empowers democracy with fearless, verified reporting.', 'kannadaplanet' ),
 		'kp_ios_url'          => '',
@@ -156,6 +161,7 @@ function kp_customize( $wp_customize ) {
 
 	$sections = array(
 		'kp_header'   => __( 'Header & ticker', 'kannadaplanet' ),
+		'kp_sections' => __( 'Homepage sections: categories', 'kannadaplanet' ),
 		'kp_home'     => __( 'Homepage blocks', 'kannadaplanet' ),
 		'kp_footer'   => __( 'Footer & newsletter', 'kannadaplanet' ),
 	);
@@ -169,7 +175,6 @@ function kp_customize( $wp_customize ) {
 		array( 'kp_ticker_meta', 'kp_header', __( 'Ticker right-hand label', 'kannadaplanet' ), 'text' ),
 		array( 'kp_support_url', 'kp_header', __( '"Support Us" link', 'kannadaplanet' ), 'url' ),
 		array( 'kp_subscribe_url', 'kp_header', __( '"Subscribe" link', 'kannadaplanet' ), 'url' ),
-		array( 'kp_columns_cats', 'kp_home', __( 'Three desk columns: category slugs, comma separated (empty = 3 biggest categories)', 'kannadaplanet' ), 'text' ),
 		array( 'kp_show_campaign', 'kp_home', __( 'Show merch/campaign box', 'kannadaplanet' ), 'checkbox' ),
 		array( 'kp_campaign_title', 'kp_home', __( 'Campaign headline', 'kannadaplanet' ), 'text' ),
 		array( 'kp_campaign_url', 'kp_home', __( 'Campaign button link', 'kannadaplanet' ), 'url' ),
@@ -187,6 +192,34 @@ function kp_customize( $wp_customize ) {
 		array( 'kp_ios_url', 'kp_footer', __( 'iOS app link', 'kannadaplanet' ), 'url' ),
 		array( 'kp_android_url', 'kp_footer', __( 'Android app link', 'kannadaplanet' ), 'url' ),
 	);
+
+	/* One category dropdown per homepage section. */
+	$cat_choices = array( 0 => __( '— Latest from all categories —', 'kannadaplanet' ) );
+	foreach ( get_categories( array( 'hide_empty' => false ) ) as $c ) {
+		$cat_choices[ $c->term_id ] = $c->name;
+	}
+	$col_choices    = $cat_choices;
+	$col_choices[0] = __( '— Automatic (biggest categories) —', 'kannadaplanet' );
+	$cat_fields     = array(
+		'kp_cat_lead' => array( __( 'Lead story (big top story)', 'kannadaplanet' ), $cat_choices ),
+		'kp_cat_rail' => array( __( 'Side rail (3 stories next to lead)', 'kannadaplanet' ), $cat_choices ),
+		'kp_cat_grid' => array( __( '"Latest Stories" grid', 'kannadaplanet' ), $cat_choices ),
+		'kp_cat_col1' => array( __( 'Desk column 1', 'kannadaplanet' ), $col_choices ),
+		'kp_cat_col2' => array( __( 'Desk column 2', 'kannadaplanet' ), $col_choices ),
+		'kp_cat_col3' => array( __( 'Desk column 3', 'kannadaplanet' ), $col_choices ),
+	);
+	foreach ( $cat_fields as $key => $cf ) {
+		$wp_customize->add_setting( $key, array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
+		$wp_customize->add_control(
+			$key,
+			array(
+				'label'   => $cf[0],
+				'section' => 'kp_sections',
+				'type'    => 'select',
+				'choices' => $cf[1],
+			)
+		);
+	}
 
 	foreach ( $fields as $f ) {
 		list( $key, $section, $label, $type ) = $f;
@@ -318,29 +351,35 @@ function kp_ticker_lines() {
 	);
 }
 
-/* The three homepage desk columns. */
+/* The three homepage desk columns: chosen in the Customizer, gaps filled with the biggest categories. */
 function kp_column_categories() {
-	$slugs = array_filter( array_map( 'trim', explode( ',', (string) kp_opt( 'kp_columns_cats' ) ) ) );
-	$cats  = array();
-	foreach ( $slugs as $s ) {
-		$t = get_category_by_slug( $s );
-		if ( $t ) {
-			$cats[] = $t;
+	$chosen = array();
+	foreach ( array( 'kp_cat_col1', 'kp_cat_col2', 'kp_cat_col3' ) as $key ) {
+		$t        = absint( kp_opt( $key ) ) ? get_category( absint( kp_opt( $key ) ) ) : null;
+		$chosen[] = ( $t && ! is_wp_error( $t ) ) ? $t : null;
+	}
+	$used = array_filter( wp_list_pluck( array_filter( $chosen ), 'term_id' ) );
+	$auto = get_categories(
+		array(
+			'orderby'    => 'count',
+			'order'      => 'DESC',
+			'hide_empty' => true,
+			'number'     => 6,
+			'exclude'    => array_merge( $used, array( (int) get_option( 'default_category' ) ) ),
+		)
+	);
+	foreach ( $chosen as $i => $c ) {
+		if ( ! $c && $auto ) {
+			$chosen[ $i ] = array_shift( $auto );
 		}
 	}
-	if ( count( $cats ) < 3 ) {
-		$more = get_categories(
-			array(
-				'orderby'    => 'count',
-				'order'      => 'DESC',
-				'hide_empty' => true,
-				'number'     => 6,
-				'exclude'    => array_merge( wp_list_pluck( $cats, 'term_id' ), array( (int) get_option( 'default_category' ) ) ),
-			)
-		);
-		$cats = array_merge( $cats, $more );
-	}
-	return array_slice( $cats, 0, 3 );
+	return array_values( array_filter( $chosen ) );
+}
+
+/* Category ID chosen for a homepage section (0 = all). */
+function kp_section_cat( $key ) {
+	$id = absint( kp_opt( $key ) );
+	return ( $id && get_category( $id ) ) ? $id : 0;
 }
 
 /* Fallback menu when no "Primary" menu is assigned: top categories. */

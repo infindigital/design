@@ -50,18 +50,18 @@
 				</div>
 			</div>
 			<div class="utility-right">
-				<div class="lang-toggle" role="group" aria-label="<?php esc_attr_e( 'Language', 'kannadaplanet' ); ?>">
-					<button class="active" data-lang="EN">EN</button>
-					<button data-lang="HI">HI</button>
-				</div>
 				<button class="icon-btn" id="searchToggle" aria-label="<?php esc_attr_e( 'Search', 'kannadaplanet' ); ?>">
 					<span class="material-symbols-outlined">search</span>
 				</button>
 				<button class="icon-btn theme-btn" id="themeToggle" aria-label="<?php esc_attr_e( 'Toggle dark mode', 'kannadaplanet' ); ?>">
 					<span class="material-symbols-outlined">dark_mode</span>
 				</button>
-				<a href="<?php echo esc_url( kp_link( 'kp_support_url' ) ); ?>" class="btn btn-ghost"><?php esc_html_e( 'Support Us', 'kannadaplanet' ); ?></a>
-				<a href="<?php echo esc_url( kp_link( 'kp_subscribe_url' ) ); ?>" class="btn btn-solid"><?php esc_html_e( 'Subscribe', 'kannadaplanet' ); ?></a>
+				<?php if ( kp_link( 'kp_support_url' ) ) : ?>
+					<a href="<?php echo esc_url( kp_link( 'kp_support_url' ) ); ?>" class="btn btn-ghost"><?php esc_html_e( 'Support Us', 'kannadaplanet' ); ?></a>
+				<?php endif; ?>
+				<?php if ( kp_link( 'kp_subscribe_url' ) ) : ?>
+					<a href="<?php echo esc_url( kp_link( 'kp_subscribe_url' ) ); ?>" class="btn btn-solid"><?php esc_html_e( 'Subscribe', 'kannadaplanet' ); ?></a>
+				<?php endif; ?>
 			</div>
 		</div>
 	</div>

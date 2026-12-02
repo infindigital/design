@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KP_VERSION', '1.4.0' );
+define( 'KP_VERSION', '1.5.0' );
 
 /* Number of main-category slots on the homepage. */
 define( 'KP_MAIN_CAT_SLOTS', 7 );
@@ -125,20 +125,12 @@ function kp_defaults() {
 	return array(
 		'kp_ticker'           => '',
 		'kp_ticker_meta'      => __( 'Ad-free journalism', 'kannadaplanet' ),
-		'kp_support_url'      => '#support',
-		'kp_subscribe_url'    => '#subscribe',
+		'kp_support_url'      => '',
+		'kp_subscribe_url'    => '',
 		'kp_show_campaign'    => 1,
 		'kp_campaign_title'   => __( 'Are you a Free Thinker?', 'kannadaplanet' ),
 		'kp_campaign_url'     => '#',
-		'kp_show_support'     => 1,
-		'kp_tier_name'        => __( 'Standard Pass', 'kannadaplanet' ),
 		'kp_tier_price'       => '₹300',
-		'kp_show_crowdfund'   => 1,
-		'kp_crowd_title'      => __( 'Project #42: Tracking Corporate Defaulters & Bank Write-Offs', 'kannadaplanet' ),
-		'kp_crowd_text'       => __( 'Our forensic finance team is auditing 12 state-level insolvency settlements. Help us complete six months of corporate-filing investigations.', 'kannadaplanet' ),
-		'kp_crowd_raised'     => '₹3,33,000',
-		'kp_crowd_percent'    => 74,
-		'kp_crowd_url'        => '#',
 		'kp_cat_lead'         => 0,
 		'kp_cat_rail'         => 0,
 		'kp_cat_grid'         => 0,
@@ -184,20 +176,12 @@ function kp_customize( $wp_customize ) {
 		// key, section, label, type
 		array( 'kp_ticker', 'kp_header', __( 'Breaking ticker lines (one per line). Leave empty to show latest headlines.', 'kannadaplanet' ), 'textarea' ),
 		array( 'kp_ticker_meta', 'kp_header', __( 'Ticker right-hand label', 'kannadaplanet' ), 'text' ),
-		array( 'kp_support_url', 'kp_header', __( '"Support Us" link', 'kannadaplanet' ), 'url' ),
-		array( 'kp_subscribe_url', 'kp_header', __( '"Subscribe" link', 'kannadaplanet' ), 'url' ),
+		array( 'kp_support_url', 'kp_header', __( '"Support Us" button link (empty = button hidden)', 'kannadaplanet' ), 'url' ),
+		array( 'kp_subscribe_url', 'kp_header', __( '"Subscribe" button link (empty = button and article subscribe box hidden)', 'kannadaplanet' ), 'url' ),
 		array( 'kp_show_campaign', 'kp_home', __( 'Show merch/campaign box', 'kannadaplanet' ), 'checkbox' ),
 		array( 'kp_campaign_title', 'kp_home', __( 'Campaign headline', 'kannadaplanet' ), 'text' ),
 		array( 'kp_campaign_url', 'kp_home', __( 'Campaign button link', 'kannadaplanet' ), 'url' ),
-		array( 'kp_show_support', 'kp_home', __( 'Show "Support Independent Media" block', 'kannadaplanet' ), 'checkbox' ),
-		array( 'kp_tier_name', 'kp_home', __( 'Subscription tier name', 'kannadaplanet' ), 'text' ),
-		array( 'kp_tier_price', 'kp_home', __( 'Subscription price (per month)', 'kannadaplanet' ), 'text' ),
-		array( 'kp_show_crowdfund', 'kp_home', __( 'Show crowdfunding banner', 'kannadaplanet' ), 'checkbox' ),
-		array( 'kp_crowd_title', 'kp_home', __( 'Crowdfund title', 'kannadaplanet' ), 'text' ),
-		array( 'kp_crowd_text', 'kp_home', __( 'Crowdfund text', 'kannadaplanet' ), 'textarea' ),
-		array( 'kp_crowd_raised', 'kp_home', __( 'Amount raised (text)', 'kannadaplanet' ), 'text' ),
-		array( 'kp_crowd_percent', 'kp_home', __( 'Percent of target (0–100)', 'kannadaplanet' ), 'number' ),
-		array( 'kp_crowd_url', 'kp_home', __( 'Contribute link', 'kannadaplanet' ), 'url' ),
+		array( 'kp_tier_price', 'kp_home', __( 'Subscription price shown in the article subscribe box (per month)', 'kannadaplanet' ), 'text' ),
 		array( 'kp_footer_about', 'kp_footer', __( 'Footer about text', 'kannadaplanet' ), 'textarea' ),
 		array( 'kp_newsletter_url', 'kp_footer', __( 'Newsletter form action URL (e.g. Mailchimp). Empty = demo message only.', 'kannadaplanet' ), 'url' ),
 		array( 'kp_ios_url', 'kp_footer', __( 'iOS app link', 'kannadaplanet' ), 'url' ),
@@ -280,11 +264,12 @@ function kp_sanitize_link( $value ) {
 	return esc_url_raw( $value );
 }
 
-/* Anchors such as "#subscribe" point at the homepage when used on inner pages. */
+/* Link from a Customizer setting, or '' when none is set (the button is then hidden). */
 function kp_link( $key ) {
-	$v = kp_opt( $key );
-	if ( '' === $v ) {
-		return '#';
+	$v = trim( (string) kp_opt( $key ) );
+	/* "#support" and "#subscribe" pointed at homepage blocks that no longer exist. */
+	if ( '' === $v || '#' === $v || '#support' === $v || '#subscribe' === $v ) {
+		return '';
 	}
 	if ( 0 === strpos( $v, '#' ) && ! is_front_page() ) {
 		return home_url( '/' ) . $v;

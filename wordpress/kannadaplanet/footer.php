@@ -15,10 +15,16 @@ $kp_news = kp_opt( 'kp_newsletter_url' );
 		<div class="footer-brand">
 			<div class="brand"><span class="brand-logo-wrap"><?php echo $kp_logo; // phpcs:ignore WordPress.Security.EscapeOutput ?></span></div>
 			<p><?php echo esc_html( kp_opt( 'kp_footer_about' ) ); ?></p>
-			<div class="footer-cta">
-				<a href="<?php echo esc_url( kp_link( 'kp_subscribe_url' ) ); ?>" class="btn btn-solid"><?php esc_html_e( 'Become a Subscriber', 'kannadaplanet' ); ?></a>
-				<a href="<?php echo esc_url( kp_link( 'kp_support_url' ) ); ?>" class="btn btn-outline"><?php esc_html_e( 'Support a Project', 'kannadaplanet' ); ?></a>
-			</div>
+			<?php if ( kp_link( 'kp_subscribe_url' ) || kp_link( 'kp_support_url' ) ) : ?>
+				<div class="footer-cta">
+					<?php if ( kp_link( 'kp_subscribe_url' ) ) : ?>
+						<a href="<?php echo esc_url( kp_link( 'kp_subscribe_url' ) ); ?>" class="btn btn-solid"><?php esc_html_e( 'Become a Subscriber', 'kannadaplanet' ); ?></a>
+					<?php endif; ?>
+					<?php if ( kp_link( 'kp_support_url' ) ) : ?>
+						<a href="<?php echo esc_url( kp_link( 'kp_support_url' ) ); ?>" class="btn btn-outline"><?php esc_html_e( 'Support Us', 'kannadaplanet' ); ?></a>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
 		</div>
 
 		<div class="footer-col">

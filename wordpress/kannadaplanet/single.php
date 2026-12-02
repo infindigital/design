@@ -61,7 +61,7 @@ get_header();
 				wp_link_pages( array( 'before' => '<div class="kp-pagination"><div class="nav-links">', 'after' => '</div></div>' ) );
 				?>
 
-				<?php if ( kp_opt( 'kp_show_support' ) ) : ?>
+				<?php if ( kp_link( 'kp_subscribe_url' ) ) : ?>
 					<div class="inline-cta">
 						<h3><?php esc_html_e( 'This reporting took weeks and zero advertisers.', 'kannadaplanet' ); ?></h3>
 						<p><?php printf( esc_html__( '%s is funded entirely by readers. Keep stories like this one free to read.', 'kannadaplanet' ), esc_html( get_bloginfo( 'name' ) ) ); ?></p>

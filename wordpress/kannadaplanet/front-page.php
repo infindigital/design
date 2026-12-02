@@ -187,12 +187,6 @@ if ( ! $kp_lead_q->have_posts() ) {
 	<?php endif; ?>
 
 	<?php
-	if ( kp_opt( 'kp_show_support' ) ) {
-		get_template_part( 'template-parts/support' );
-	}
-	?>
-
-	<?php
 	$kp_cols  = kp_column_categories();
 	$kp_icons = array( 'manage_search', 'bolt', 'travel_explore' );
 	$kp_pills = array( __( 'Deep Dive', 'kannadaplanet' ), __( 'Rapid', 'kannadaplanet' ), __( 'Field', 'kannadaplanet' ) );
@@ -246,23 +240,6 @@ if ( ! $kp_lead_q->have_posts() ) {
 		</section>
 	<?php endif; ?>
 
-	<?php if ( kp_opt( 'kp_show_crowdfund' ) ) : ?>
-		<?php $kp_pct = min( 100, max( 0, (int) kp_opt( 'kp_crowd_percent' ) ) ); ?>
-		<section class="sena">
-			<div class="sena-info">
-				<span class="sena-eyebrow"><span class="sq"></span> <?php esc_html_e( 'Crowdfunded Investigations', 'kannadaplanet' ); ?></span>
-				<h3><?php echo esc_html( kp_opt( 'kp_crowd_title' ) ); ?></h3>
-				<p><?php echo esc_html( kp_opt( 'kp_crowd_text' ) ); ?></p>
-				<div class="meter">
-					<div class="meter-bar"><span style="width:<?php echo esc_attr( $kp_pct ); ?>%"></span></div>
-					<div class="meter-labels"><span><?php printf( esc_html__( '%s raised', 'kannadaplanet' ), esc_html( kp_opt( 'kp_crowd_raised' ) ) ); ?></span><span class="strong"><?php printf( esc_html__( '%d%% of target', 'kannadaplanet' ), (int) $kp_pct ); ?></span></div>
-				</div>
-			</div>
-			<div class="sena-actions">
-				<a href="<?php echo esc_url( kp_opt( 'kp_crowd_url' ) ); ?>" class="btn btn-solid"><?php esc_html_e( 'Contribute', 'kannadaplanet' ); ?></a>
-			</div>
-		</section>
-	<?php endif; ?>
 </main>
 <?php
 get_footer();

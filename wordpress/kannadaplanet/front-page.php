@@ -136,7 +136,7 @@ if ( ! $kp_lead_q->have_posts() ) {
 	<?php endif; ?>
 
 	<?php
-	/* ---------- 5 main category columns ---------- */
+	/* ---------- Main category columns (up to 7) ---------- */
 	$kp_main = kp_main_categories();
 	if ( $kp_main ) :
 		?>

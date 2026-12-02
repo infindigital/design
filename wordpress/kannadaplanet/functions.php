@@ -9,7 +9,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KP_VERSION', '1.3.0' );
+define( 'KP_VERSION', '1.4.0' );
+
+/* Number of main-category slots on the homepage. */
+define( 'KP_MAIN_CAT_SLOTS', 7 );
 
 /* ------------------------------------------------------------
  * Setup
@@ -147,6 +150,8 @@ function kp_defaults() {
 		'kp_main_cat_3'       => 0,
 		'kp_main_cat_4'       => 0,
 		'kp_main_cat_5'       => 0,
+		'kp_main_cat_6'       => 0,
+		'kp_main_cat_7'       => 0,
 		'kp_newsletter_url'   => '',
 		'kp_footer_about'     => __( 'When the public pays, the public is served. Independent media empowers democracy with fearless, verified reporting.', 'kannadaplanet' ),
 		'kp_ios_url'          => '',
@@ -166,7 +171,7 @@ function kp_customize( $wp_customize ) {
 
 	$sections = array(
 		'kp_header'   => __( 'Header & ticker', 'kannadaplanet' ),
-		'kp_main_cats' => __( 'Homepage: 5 main categories', 'kannadaplanet' ),
+		'kp_main_cats' => __( 'Homepage: main categories', 'kannadaplanet' ),
 		'kp_sections' => __( 'Homepage sections: categories', 'kannadaplanet' ),
 		'kp_home'     => __( 'Homepage blocks', 'kannadaplanet' ),
 		'kp_footer'   => __( 'Footer & newsletter', 'kannadaplanet' ),
@@ -217,8 +222,8 @@ function kp_customize( $wp_customize ) {
 	/* Five main category blocks. */
 	$main_choices    = $cat_choices;
 	$main_choices[0] = __( '— Not shown —', 'kannadaplanet' );
-	$wp_customize->get_section( 'kp_main_cats' )->description = __( 'Pick up to five categories. Each one gets its own block on the homepage (category name with its latest story and 6 more headlines, side by side in columns), shown in this order. Leave a slot as "Not shown" to hide it.', 'kannadaplanet' );
-	for ( $n = 1; $n <= 5; $n++ ) {
+	$wp_customize->get_section( 'kp_main_cats' )->description = __( 'Pick up to seven categories. Each one gets its own block on the homepage (category name with its latest story and 6 more headlines, side by side in columns), shown in this order. Leave a slot as "Not shown" to hide it.', 'kannadaplanet' );
+	for ( $n = 1; $n <= KP_MAIN_CAT_SLOTS; $n++ ) {
 		$wp_customize->add_setting( 'kp_main_cat_' . $n, array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
 		$wp_customize->add_control(
 			'kp_main_cat_' . $n,
@@ -400,10 +405,10 @@ function kp_column_categories() {
 	return array_values( array_filter( $chosen ) );
 }
 
-/* The five main homepage categories, in slot order, skipping empty slots. */
+/* The main homepage categories (up to KP_MAIN_CAT_SLOTS), in slot order, skipping empty slots. */
 function kp_main_categories() {
 	$out = array();
-	for ( $n = 1; $n <= 5; $n++ ) {
+	for ( $n = 1; $n <= KP_MAIN_CAT_SLOTS; $n++ ) {
 		$id = absint( kp_opt( 'kp_main_cat_' . $n ) );
 		$t  = $id ? get_category( $id ) : null;
 		if ( $t && ! is_wp_error( $t ) && ! isset( $out[ $t->term_id ] ) ) {

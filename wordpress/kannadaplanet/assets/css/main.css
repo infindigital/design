@@ -32,8 +32,8 @@
   --maxw: 1360px;
   --gutter: 1.5rem;
 
-  --f-display: "Noto Serif Kannada", "Newsreader", Georgia, serif;
-  --f-body: "Noto Sans Kannada", "Manrope", system-ui, sans-serif;
+  --f-display: "Anek Kannada", "Noto Sans Kannada", system-ui, sans-serif;
+  --f-body: "Anek Kannada", "Noto Sans Kannada", system-ui, sans-serif;
 }
 
 :root[data-theme="dark"] {

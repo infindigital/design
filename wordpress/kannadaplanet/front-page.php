@@ -103,12 +103,12 @@ if ( ! $kp_lead_q->have_posts() ) {
 			</div>
 
 			<?php
-			/* Side category column (replaces the old merch box). */
+			/* Blue box beside "Latest Stories": one chosen category. */
 			$kp_side = kp_side_category();
 			if ( $kp_side ) :
 				$kp_sq = new WP_Query(
 					array(
-						'posts_per_page'      => 6,
+						'posts_per_page'      => 3,
 						'cat'                 => $kp_side->term_id,
 						'post__not_in'        => $kp_used,
 						'ignore_sticky_posts' => true,
@@ -117,31 +117,44 @@ if ( ! $kp_lead_q->have_posts() ) {
 				);
 				if ( $kp_sq->have_posts() ) :
 					?>
-					<aside class="kp-cat-col kp-side-col" id="cat-<?php echo esc_attr( $kp_side->slug ); ?>">
-						<h2 class="kp-cat-col-title"><a href="<?php echo esc_url( get_category_link( $kp_side ) ); ?>"><?php echo esc_html( $kp_side->name ); ?></a></h2>
-						<div class="kp-cat-col-card">
-							<?php
-							$kp_sq->the_post();
-							$kp_used[] = get_the_ID();
-							?>
-							<a href="<?php the_permalink(); ?>" class="kp-cat-col-feature">
-								<span class="kp-cat-col-img" style="<?php echo esc_attr( kp_img_style( 'kp-card' ) ); ?>"></span>
-								<span class="kp-cat-col-body">
-									<span class="kp-cat-col-headline"><?php the_title(); ?></span>
-									<span class="kp-cat-col-meta"><span><?php the_author(); ?></span><span><?php echo esc_html( get_the_date() ); ?></span></span>
-								</span>
-							</a>
-							<ul class="kp-cat-col-list">
-								<?php
-								while ( $kp_sq->have_posts() ) :
-									$kp_sq->the_post();
-									$kp_used[] = get_the_ID();
-									?>
-									<li><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></li>
-								<?php endwhile; ?>
-							</ul>
-							<?php wp_reset_postdata(); ?>
+					<aside class="campaign kp-side-cat" id="cat-<?php echo esc_attr( $kp_side->slug ); ?>">
+						<div class="campaign-watermark" aria-hidden="true"><?php echo esc_html( $kp_side->name ); ?></div>
+						<div class="campaign-top">
+							<span class="chip chip-light"><?php echo esc_html( $kp_side->name ); ?></span>
+							<span class="chip-text"><?php printf( esc_html( _n( '%s story', '%s stories', $kp_side->count, 'kannadaplanet' ) ), esc_html( number_format_i18n( $kp_side->count ) ) ); ?></span>
 						</div>
+						<?php
+						$kp_sq->the_post();
+						$kp_used[] = get_the_ID();
+						?>
+						<div class="campaign-hero">
+							<p class="campaign-eyebrow"><?php echo esc_html( kp_time_ago() ); ?></p>
+							<h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+							<p class="campaign-copy"><?php echo esc_html( kp_excerpt( 22 ) ); ?></p>
+						</div>
+						<div class="merch-grid">
+							<?php
+							$kp_n = 0;
+							while ( $kp_sq->have_posts() && $kp_n < 2 ) :
+								$kp_sq->the_post();
+								$kp_used[] = get_the_ID();
+								$kp_n++;
+								?>
+								<a class="merch" href="<?php the_permalink(); ?>">
+									<span class="merch-img" style="<?php echo esc_attr( kp_img_style( 'kp-card' ) ); ?>"></span>
+									<span class="merch-name"><?php the_title(); ?></span>
+									<span class="merch-price"><?php echo esc_html( get_the_date() ); ?></span>
+								</a>
+							<?php endwhile; ?>
+						</div>
+						<?php wp_reset_postdata(); ?>
+						<a href="<?php echo esc_url( get_category_link( $kp_side ) ); ?>" class="btn btn-dark btn-block">
+							<?php
+							/* translators: %s: category name */
+							printf( esc_html__( 'More from %s', 'kannadaplanet' ), esc_html( $kp_side->name ) );
+							?>
+						</a>
+						<p class="campaign-foot"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></p>
 					</aside>
 					<?php
 				endif;

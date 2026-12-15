@@ -3,7 +3,7 @@ Theme Name: KannadaPlanet
 Theme URI: https://kannadaplanet.com/
 Author: KannadaPlanet
 Description: Editorial news theme for KannadaPlanet.com — Kannada typography (Anek Kannada), light and dark mode, hero + rail homepage, story grids, desk columns, reader-support blocks and a long-form article layout.
-Version: 1.7.0
+Version: 1.8.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -87,5 +87,15 @@ Tags: news, blog, two-columns, right-sidebar, custom-logo, custom-menu, featured
 .kp-cat-col-list a:hover { color: var(--primary); }
 @media (max-width: 1024px) { .kp-cat-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .kp-cat-cols { grid-template-columns: 1fr; gap: 2.5rem; } }
-/* Side category column beside "Latest Stories" */
-.kp-side-col .kp-cat-col-title { margin-top: -.2rem; }
+/* Blue category box beside "Latest Stories" (campaign styling) */
+.kp-side-cat > *:not(.campaign-watermark) { position: relative; z-index: 1; }
+.kp-side-cat .campaign-watermark { white-space: nowrap; font-size: 6rem; }
+.kp-side-cat .campaign-hero h3 { font-size: 1.5rem; line-height: 1.35; }
+.kp-side-cat .campaign-hero h3 a { color: #fff; }
+.kp-side-cat .campaign-hero h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.kp-side-cat .campaign-copy { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.kp-side-cat .merch { display: flex; flex-direction: column; gap: .3rem; transition: transform .2s; }
+.kp-side-cat .merch:hover { transform: translateY(-2px); }
+.kp-side-cat .merch-img { display: block; background-size: cover; background-position: center; aspect-ratio: 4 / 3; }
+.kp-side-cat .merch-name { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .82rem; line-height: 1.45; text-align: left; margin: .2rem 0 0; }
+.kp-side-cat .merch-price { font-size: .7rem; font-weight: 700; text-align: left; color: var(--text-mute); margin-top: auto; }

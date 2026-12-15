@@ -108,7 +108,7 @@ if ( ! $kp_lead_q->have_posts() ) {
 			if ( $kp_side ) :
 				$kp_sq = new WP_Query(
 					array(
-						'posts_per_page'      => 3,
+						'posts_per_page'      => 5,
 						'cat'                 => $kp_side->term_id,
 						'post__not_in'        => $kp_used,
 						'ignore_sticky_posts' => true,
@@ -135,7 +135,7 @@ if ( ! $kp_lead_q->have_posts() ) {
 						<div class="merch-grid">
 							<?php
 							$kp_n = 0;
-							while ( $kp_sq->have_posts() && $kp_n < 2 ) :
+							while ( $kp_sq->have_posts() && $kp_n < 4 ) :
 								$kp_sq->the_post();
 								$kp_used[] = get_the_ID();
 								$kp_n++;

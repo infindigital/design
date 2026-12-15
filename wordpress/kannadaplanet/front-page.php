@@ -1,6 +1,6 @@
 <?php
 /**
- * Homepage: lead story + rail, latest grid, campaign, support, desk columns, crowdfund.
+ * Homepage: lead story + rail, latest grid + side category, main category columns, desk columns.
  *
  * @package KannadaPlanet
  */
@@ -102,34 +102,51 @@ if ( ! $kp_lead_q->have_posts() ) {
 				?>
 			</div>
 
-			<?php if ( kp_opt( 'kp_show_campaign' ) ) : ?>
-				<aside class="campaign">
-					<div class="campaign-watermark" aria-hidden="true">FREE</div>
-					<div class="campaign-top">
-						<span class="chip chip-light"><?php esc_html_e( 'Official Merch', 'kannadaplanet' ); ?></span>
-						<span class="chip-text"><?php esc_html_e( '100% reader supported', 'kannadaplanet' ); ?></span>
-					</div>
-					<div class="campaign-hero">
-						<p class="campaign-eyebrow"><?php esc_html_e( 'Statement Collection', 'kannadaplanet' ); ?></p>
-						<h3><?php echo esc_html( kp_opt( 'kp_campaign_title' ) ); ?></h3>
-						<p class="campaign-copy"><?php esc_html_e( 'Wear your support. Every purchase directly powers our ground reporters in the field.', 'kannadaplanet' ); ?></p>
-					</div>
-					<div class="merch-grid">
-						<div class="merch">
-							<div class="merch-img" style="--img:linear-gradient(135deg,#f3f3f3,#e2e2e2)"><span>☕</span></div>
-							<p class="merch-name"><?php esc_html_e( 'Ceramic Mug', 'kannadaplanet' ); ?></p>
-							<p class="merch-price">₹499</p>
+			<?php
+			/* Side category column (replaces the old merch box). */
+			$kp_side = kp_side_category();
+			if ( $kp_side ) :
+				$kp_sq = new WP_Query(
+					array(
+						'posts_per_page'      => 6,
+						'cat'                 => $kp_side->term_id,
+						'post__not_in'        => $kp_used,
+						'ignore_sticky_posts' => true,
+						'no_found_rows'       => true,
+					)
+				);
+				if ( $kp_sq->have_posts() ) :
+					?>
+					<aside class="kp-cat-col kp-side-col" id="cat-<?php echo esc_attr( $kp_side->slug ); ?>">
+						<h2 class="kp-cat-col-title"><a href="<?php echo esc_url( get_category_link( $kp_side ) ); ?>"><?php echo esc_html( $kp_side->name ); ?></a></h2>
+						<div class="kp-cat-col-card">
+							<?php
+							$kp_sq->the_post();
+							$kp_used[] = get_the_ID();
+							?>
+							<a href="<?php the_permalink(); ?>" class="kp-cat-col-feature">
+								<span class="kp-cat-col-img" style="<?php echo esc_attr( kp_img_style( 'kp-card' ) ); ?>"></span>
+								<span class="kp-cat-col-body">
+									<span class="kp-cat-col-headline"><?php the_title(); ?></span>
+									<span class="kp-cat-col-meta"><span><?php the_author(); ?></span><span><?php echo esc_html( get_the_date() ); ?></span></span>
+								</span>
+							</a>
+							<ul class="kp-cat-col-list">
+								<?php
+								while ( $kp_sq->have_posts() ) :
+									$kp_sq->the_post();
+									$kp_used[] = get_the_ID();
+									?>
+									<li><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></li>
+								<?php endwhile; ?>
+							</ul>
+							<?php wp_reset_postdata(); ?>
 						</div>
-						<div class="merch">
-							<div class="merch-img" style="--img:linear-gradient(135deg,#ffe3df,#ffc4bd)"><span>👕</span></div>
-							<p class="merch-name"><?php esc_html_e( 'Graphic T-Shirt', 'kannadaplanet' ); ?></p>
-							<p class="merch-price">₹899</p>
-						</div>
-					</div>
-					<a href="<?php echo esc_url( kp_opt( 'kp_campaign_url' ) ); ?>" class="btn btn-dark btn-block"><?php esc_html_e( 'Explore Merch Store', 'kannadaplanet' ); ?></a>
-					<p class="campaign-foot"><?php esc_html_e( 'Free delivery for annual subscribers', 'kannadaplanet' ); ?></p>
-				</aside>
-			<?php endif; ?>
+					</aside>
+					<?php
+				endif;
+			endif;
+			?>
 		</section>
 	<?php else : ?>
 		<p class="kp-empty"><?php esc_html_e( 'No stories yet. Publish your first post to fill the homepage.', 'kannadaplanet' ); ?></p>

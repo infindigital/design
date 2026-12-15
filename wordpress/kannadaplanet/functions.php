@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KP_VERSION', '1.6.0' );
+define( 'KP_VERSION', '1.7.0' );
 
 /* Number of main-category slots on the homepage. */
 define( 'KP_MAIN_CAT_SLOTS', 7 );
@@ -127,13 +127,11 @@ function kp_defaults() {
 		'kp_ticker_meta'      => __( 'Ad-free journalism', 'kannadaplanet' ),
 		'kp_support_url'      => '',
 		'kp_subscribe_url'    => '',
-		'kp_show_campaign'    => 1,
-		'kp_campaign_title'   => __( 'Are you a Free Thinker?', 'kannadaplanet' ),
-		'kp_campaign_url'     => '#',
 		'kp_tier_price'       => '₹300',
 		'kp_cat_lead'         => 0,
 		'kp_cat_rail'         => 0,
 		'kp_cat_grid'         => 0,
+		'kp_cat_side'         => 0,
 		'kp_cat_col1'         => 0,
 		'kp_cat_col2'         => 0,
 		'kp_cat_col3'         => 0,
@@ -178,9 +176,6 @@ function kp_customize( $wp_customize ) {
 		array( 'kp_ticker_meta', 'kp_header', __( 'Ticker right-hand label', 'kannadaplanet' ), 'text' ),
 		array( 'kp_support_url', 'kp_header', __( '"Support Us" button link (empty = button hidden)', 'kannadaplanet' ), 'url' ),
 		array( 'kp_subscribe_url', 'kp_header', __( '"Subscribe" button link (empty = button and article subscribe box hidden)', 'kannadaplanet' ), 'url' ),
-		array( 'kp_show_campaign', 'kp_home', __( 'Show merch/campaign box', 'kannadaplanet' ), 'checkbox' ),
-		array( 'kp_campaign_title', 'kp_home', __( 'Campaign headline', 'kannadaplanet' ), 'text' ),
-		array( 'kp_campaign_url', 'kp_home', __( 'Campaign button link', 'kannadaplanet' ), 'url' ),
 		array( 'kp_tier_price', 'kp_home', __( 'Subscription price shown in the article subscribe box (per month)', 'kannadaplanet' ), 'text' ),
 		array( 'kp_footer_about', 'kp_footer', __( 'Footer about text', 'kannadaplanet' ), 'textarea' ),
 		array( 'kp_newsletter_url', 'kp_footer', __( 'Newsletter form action URL (e.g. Mailchimp). Empty = demo message only.', 'kannadaplanet' ), 'url' ),
@@ -199,6 +194,7 @@ function kp_customize( $wp_customize ) {
 		'kp_cat_lead' => array( __( 'Lead story (big top story)', 'kannadaplanet' ), $cat_choices ),
 		'kp_cat_rail' => array( __( 'Side rail (3 stories next to lead)', 'kannadaplanet' ), $cat_choices ),
 		'kp_cat_grid' => array( __( '"Latest Stories" grid', 'kannadaplanet' ), $cat_choices ),
+		'kp_cat_side' => array( __( 'Side category (next to "Latest Stories")', 'kannadaplanet' ), $col_choices ),
 		'kp_cat_col1' => array( __( 'Desk column 1', 'kannadaplanet' ), $col_choices ),
 		'kp_cat_col2' => array( __( 'Desk column 2', 'kannadaplanet' ), $col_choices ),
 		'kp_cat_col3' => array( __( 'Desk column 3', 'kannadaplanet' ), $col_choices ),
@@ -401,6 +397,25 @@ function kp_main_categories() {
 		}
 	}
 	return array_values( $out );
+}
+
+/* Category for the column beside "Latest Stories": chosen, else the biggest category. */
+function kp_side_category() {
+	$id = absint( kp_opt( 'kp_cat_side' ) );
+	$t  = $id ? get_category( $id ) : null;
+	if ( $t && ! is_wp_error( $t ) ) {
+		return $t;
+	}
+	$c = get_categories(
+		array(
+			'orderby'    => 'count',
+			'order'      => 'DESC',
+			'number'     => 1,
+			'hide_empty' => true,
+			'exclude'    => array( (int) get_option( 'default_category' ) ),
+		)
+	);
+	return $c ? $c[0] : null;
 }
 
 /* Category ID chosen for a homepage section (0 = all). */

@@ -3,7 +3,7 @@ Theme Name: KannadaPlanet
 Theme URI: https://kannadaplanet.com/
 Author: KannadaPlanet
 Description: Editorial news theme for KannadaPlanet.com — Kannada typography (Anek Kannada), light and dark mode, hero + rail homepage, story grids, desk columns, reader-support blocks and a long-form article layout.
-Version: 1.6.0
+Version: 1.7.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -87,3 +87,5 @@ Tags: news, blog, two-columns, right-sidebar, custom-logo, custom-menu, featured
 .kp-cat-col-list a:hover { color: var(--primary); }
 @media (max-width: 1024px) { .kp-cat-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .kp-cat-cols { grid-template-columns: 1fr; gap: 2.5rem; } }
+/* Side category column beside "Latest Stories" */
+.kp-side-col .kp-cat-col-title { margin-top: -.2rem; }

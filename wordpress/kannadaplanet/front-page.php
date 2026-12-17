@@ -121,7 +121,8 @@ if ( ! $kp_lead_q->have_posts() ) {
 						<div class="campaign-watermark" aria-hidden="true"><?php echo esc_html( $kp_side->name ); ?></div>
 						<div class="campaign-top">
 							<span class="chip chip-light"><?php echo esc_html( $kp_side->name ); ?></span>
-							<span class="chip-text"><?php printf( esc_html( _n( '%s story', '%s stories', $kp_side->count, 'kannadaplanet' ) ), esc_html( number_format_i18n( $kp_side->count ) ) ); ?></span>
+							<?php $kp_side_total = kp_category_story_count( $kp_side->term_id ); ?>
+							<span class="chip-text"><?php printf( esc_html( _n( '%s story', '%s stories', $kp_side_total, 'kannadaplanet' ) ), esc_html( number_format_i18n( $kp_side_total ) ) ); ?></span>
 						</div>
 						<?php
 						$kp_sq->the_post();

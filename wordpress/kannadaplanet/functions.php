@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KP_VERSION', '2.0.2' );
+define( 'KP_VERSION', '2.0.3' );
 
 /* Number of main-category slots on the homepage. */
 define( 'KP_MAIN_CAT_SLOTS', 7 );
@@ -416,24 +416,6 @@ function kp_side_category() {
 		)
 	);
 	return $c ? $c[0] : null;
-}
-
-/* Real number of published stories in a category, sub-categories included
-   (the saved term count can be stale and leaves out sub-categories). */
-function kp_category_story_count( $term_id ) {
-	$q = new WP_Query(
-		array(
-			'cat'                    => (int) $term_id,
-			'post_type'              => 'post',
-			'post_status'            => 'publish',
-			'posts_per_page'         => 1,
-			'fields'                 => 'ids',
-			'ignore_sticky_posts'    => true,
-			'update_post_meta_cache' => false,
-			'update_post_term_cache' => false,
-		)
-	);
-	return (int) $q->found_posts;
 }
 
 /* Category ID chosen for a homepage section (0 = all). */

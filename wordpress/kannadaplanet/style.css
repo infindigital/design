@@ -3,7 +3,7 @@ Theme Name: KannadaPlanet
 Theme URI: https://kannadaplanet.com/
 Author: KannadaPlanet
 Description: Editorial news theme for KannadaPlanet.com — Kannada typography (Anek Kannada), light and dark mode, hero + rail homepage, story grids, desk columns, reader-support blocks and a long-form article layout.
-Version: 1.9.0
+Version: 2.0.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -99,3 +99,42 @@ Tags: news, blog, two-columns, right-sidebar, custom-logo, custom-menu, featured
 .kp-side-cat .merch-img { display: block; background-size: cover; background-position: center; aspect-ratio: 4 / 3; }
 .kp-side-cat .merch-name { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .82rem; line-height: 1.45; text-align: left; margin: .2rem 0 0; }
 .kp-side-cat .merch-price { font-size: .7rem; font-weight: 700; text-align: left; color: var(--text-mute); margin-top: auto; }
+
+/* Footer social links */
+.kp-social { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.1rem; }
+.kp-social-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-mute); }
+.kp-social-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+.kp-social-btn { width: 38px; height: 38px; display: inline-grid; place-items: center; border-radius: 50%;
+  background: rgba(255, 255, 255, .08); color: var(--on-inverse); border: 1px solid rgba(255, 255, 255, .14); transition: background .18s, transform .18s; }
+.kp-social-btn:hover { transform: translateY(-2px); color: #fff; }
+.kp-social-facebook:hover { background: #1877f2; } .kp-social-x:hover { background: #000; }
+.kp-social-instagram:hover { background: #d62976; } .kp-social-youtube:hover { background: #ff0000; }
+.kp-social-whatsapp:hover { background: #25d366; } .kp-social-telegram:hover { background: #229ed9; }
+.kp-social-linkedin:hover { background: #0a66c2; }
+
+/* Article page with sidebar */
+.kp-single-layout { display: grid; grid-template-columns: minmax(0, 860px) 320px; gap: 3rem; justify-content: center; align-items: start; }
+.kp-single-layout .article { margin-inline: 0; max-width: none; }
+.kp-sidebar { align-self: stretch; }
+.kp-single-layout .kp-sidebar { padding-top: 1rem; }
+@media (max-width: 1180px) {
+  .kp-single-layout { grid-template-columns: minmax(0, 1fr); }
+  .kp-single-layout .article { max-width: 860px; margin-inline: auto; }
+  .kp-single-layout .kp-sidebar { max-width: 860px; width: 100%; margin-inline: auto; }
+  .kp-ad-sticky { position: static; }
+}
+
+/* Ad slots */
+.kp-ad { margin: 2rem auto; text-align: center; clear: both; }
+.kp-ad-label { display: block; font-size: .62rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-mute); margin-bottom: .4rem; }
+.kp-ad-inner { display: flex; justify-content: center; overflow: hidden; max-width: 100%; }
+.kp-ad-inner img, .kp-ad-inner iframe { max-width: 100%; height: auto; }
+.kp-ad-empty .kp-ad-inner { flex-direction: column; align-items: center; justify-content: center; gap: .25rem; min-height: 120px; padding: 1rem;
+  border: 2px dashed var(--line); border-radius: var(--radius-lg); background: var(--surface-low); color: var(--text-soft); font-size: .85rem; }
+.kp-ad-empty small { color: var(--text-mute); font-size: .72rem; }
+.kp-ad-sidebar_top, .kp-ad-sidebar_sticky { margin: 0 0 1.5rem; }
+.kp-ad-sidebar_top.kp-ad-empty .kp-ad-inner { min-height: 250px; }
+.kp-ad-sidebar_sticky.kp-ad-empty .kp-ad-inner { min-height: 600px; }
+.kp-ad-article_inline.kp-ad-empty .kp-ad-inner { min-height: 250px; }
+.kp-ad-sticky { position: sticky; top: 90px; }
+.prose .kp-ad-label { font-family: var(--f-body); }

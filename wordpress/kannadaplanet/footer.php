@@ -15,6 +15,7 @@ $kp_news = kp_opt( 'kp_newsletter_url' );
 		<div class="footer-brand">
 			<div class="brand"><span class="brand-logo-wrap"><?php echo $kp_logo; // phpcs:ignore WordPress.Security.EscapeOutput ?></span></div>
 			<p><?php echo esc_html( kp_opt( 'kp_footer_about' ) ); ?></p>
+			<?php kp_social_links(); ?>
 			<?php if ( kp_link( 'kp_subscribe_url' ) || kp_link( 'kp_support_url' ) ) : ?>
 				<div class="footer-cta">
 					<?php if ( kp_link( 'kp_subscribe_url' ) ) : ?>

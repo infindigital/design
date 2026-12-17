@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KP_VERSION', '1.9.0' );
+define( 'KP_VERSION', '2.0.0' );
 
 /* Number of main-category slots on the homepage. */
 define( 'KP_MAIN_CAT_SLOTS', 7 );
@@ -477,6 +477,9 @@ function kp_pagination() {
 		)
 	);
 }
+
+/* Footer social links and ad slots */
+require get_template_directory() . '/inc/social-ads.php';
 
 /* Excerpt length & more */
 add_filter( 'excerpt_length', static function () { return 40; } );

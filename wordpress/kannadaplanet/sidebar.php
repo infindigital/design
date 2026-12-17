@@ -18,7 +18,9 @@ if ( ! $kp_mr->have_posts() ) {
 	$kp_mr = new WP_Query( array( 'posts_per_page' => 5, 'ignore_sticky_posts' => true, 'no_found_rows' => true ) );
 }
 ?>
-<aside>
+<aside class="kp-sidebar">
+	<?php kp_ad( 'sidebar_top' ); ?>
+
 	<?php if ( $kp_mr->have_posts() ) : ?>
 		<div class="sidebar-block">
 			<h3><?php esc_html_e( 'Most Read', 'kannadaplanet' ); ?></h3>
@@ -59,4 +61,6 @@ if ( ! $kp_mr->have_posts() ) {
 	<?php endif; ?>
 
 	<?php dynamic_sidebar( 'sidebar-archive' ); ?>
+
+	<div class="kp-ad-sticky"><?php kp_ad( 'sidebar_sticky' ); ?></div>
 </aside>

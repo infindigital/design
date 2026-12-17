@@ -21,6 +21,7 @@ get_header();
 			<span class="current"><?php echo esc_html( wp_trim_words( get_the_title(), 8, '…' ) ); ?></span>
 		</nav>
 
+		<div class="kp-single-layout">
 		<article id="post-<?php the_ID(); ?>" <?php post_class( 'article' ); ?>>
 			<header class="article-head">
 				<span class="article-kicker"><span class="material-symbols-outlined">lan</span> <?php echo esc_html( kp_cat_name() ); ?></span>
@@ -55,10 +56,13 @@ get_header();
 				<?php endif; ?>
 			<?php endif; ?>
 
+			<?php kp_ad( 'article_top' ); ?>
+
 			<div class="prose">
 				<?php
 				the_content();
 				wp_link_pages( array( 'before' => '<div class="kp-pagination"><div class="nav-links">', 'after' => '</div></div>' ) );
+				kp_ad( 'article_end' );
 				?>
 
 				<?php if ( kp_link( 'kp_subscribe_url' ) ) : ?>
@@ -98,6 +102,9 @@ get_header();
 				?>
 			</div>
 		</article>
+
+		<?php get_sidebar(); ?>
+		</div>
 
 		<?php
 		$kp_rel = new WP_Query(

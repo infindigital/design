@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KP_VERSION', '2.0.3' );
+define( 'KP_VERSION', '2.0.4' );
 
 /* Number of main-category slots on the homepage. */
 define( 'KP_MAIN_CAT_SLOTS', 7 );

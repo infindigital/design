@@ -3,7 +3,7 @@ Theme Name: KannadaPlanet
 Theme URI: https://kannadaplanet.com/
 Author: KannadaPlanet
 Description: Editorial news theme for KannadaPlanet.com — Kannada typography (Anek Kannada), light and dark mode, hero + rail homepage, story grids, desk columns, reader-support blocks and a long-form article layout.
-Version: 2.0.3
+Version: 2.0.4
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -69,8 +69,8 @@ Tags: news, blog, two-columns, right-sidebar, custom-logo, custom-menu, featured
 /* Homepage: 5 main category columns */
 .kp-cat-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 2rem; margin: 3rem 0; }
 .kp-cat-col { display: flex; flex-direction: column; min-width: 0; }
-.kp-cat-col-title { font-family: var(--f-body); font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 700; line-height: 1.25; margin: 0 0 1.6rem; position: relative; padding-bottom: 1rem; }
-.kp-cat-col-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 44px; height: 4px; background: var(--accent); }
+.kp-cat-col-title { display: flex; align-items: center; gap: .75rem; font-family: var(--f-display); font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 700; line-height: 1.2; margin: 0 0 1.25rem; }
+.kp-cat-col-title::before { content: ""; flex: none; width: 6px; height: 1.5rem; background: var(--primary); }
 .kp-cat-col-title a { color: var(--text); }
 .kp-cat-col-title a:hover { color: var(--primary); }
 .kp-cat-col-card { flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
